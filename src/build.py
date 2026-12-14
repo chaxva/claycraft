@@ -1,0 +1,298 @@
+"""Build the ClayCraft static site.
+
+Usage:  python3 src/build.py
+Reads src/designs.json and writes HTML into docs/ (served by GitHub Pages).
+To add a design: add an entry to designs.json (and its photo to docs/images/), then run the build again.
+"""
+import html
+import json
+import pathlib
+from datetime import date
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs"
+
+SITE = {
+    "name": "ClayCraft",
+    "tagline": "Cozy air-dry clay ideas and easy tutorials",
+    "url": "https://chaxva.github.io/claycraft",  # change to the real domain later
+    "base": "/claycraft",                     # path prefix; set to "" on a custom domain
+    "pinterest": "https://www.pinterest.com/g2collective2001/",
+    "contact_email": "g2collective2001@gmail.com",
+    "adsense_client": "",                     # TODO: e.g. "ca-pub-1234567890123456" after AdSense approval
+    "year": date.today().year,
+}
+
+e = html.escape
+
+
+def fmt_date(iso):
+    return date.fromisoformat(iso).strftime("%B %-d, %Y")
+
+
+def ad_slot(name):
+    # Before approval this shows a soft placeholder. After approval, the AdSense
+    # auto-ads script in <head> fills the page, or paste a unit's <ins> code here.
+    if SITE["adsense_client"]:
+        return (f'<div class="ad ad-{name}"><span class="ad-label">Advertisement</span>'
+                f'<ins class="adsbygoogle" style="display:block" data-ad-client="{SITE["adsense_client"]}" '
+                f'data-ad-format="auto" data-full-width-responsive="true"></ins>'
+                f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
+    return f'<div class="ad ad-{name} ad-placeholder"><span class="ad-label">Advertisement</span></div>'
+
+
+def picture(d, cls="hero-img"):
+    if d.get("image"):
+        return f'<img class="{cls}" src="/images/{e(d["image"])}" alt="{e(d["image_alt"])}" loading="lazy">'
+    return (f'<div class="{cls} img-placeholder" role="img" aria-label="{e(d["image_alt"])}">'
+            f'<span>{e(d["category"])}</span></div>')
+
+
+def page(title, description, body, canonical, extra_head=""):
+    ads = ""
+    if SITE["adsense_client"]:
+        ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+               f'?client={SITE["adsense_client"]}" crossorigin="anonymous"></script>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{SITE['url']}{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+{ads}
+{extra_head}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{SITE['name']}</a>
+    <nav class="nav">
+      <a href="/">Designs</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a class="pin-btn" href="{SITE['pinterest']}" target="_blank" rel="noopener">Pinterest</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{SITE['name']}</a>
+      <p>{SITE['tagline']}.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+    </nav>
+  </div>
+  <p class="copy">&copy; {SITE['year']} {SITE['name']}. All rights reserved.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def card(d):
+    return f"""<a class="card" href="/{d['slug']}/">
+  {picture(d, 'card-img')}
+  <div class="card-body">
+    <span class="tag">{e(d['category'])}</span>
+    <h3>{e(d['title'])}</h3>
+    <p>{e(d['summary'])}</p>
+    <span class="meta">{e(d['difficulty'])} &middot; {e(d['time'])}</span>
+  </div>
+</a>"""
+
+
+def design_page(d, designs, i):
+    li = lambda items: "".join(f"<li>{e(x)}</li>" for x in items)
+    if d.get("tutorial_url"):
+        tut = (f'<a class="btn" href="{e(d["tutorial_url"])}" target="_blank" rel="noopener">'
+               f'{e(d["tutorial_label"])} &rarr;</a>')
+    else:
+        tut = '<p class="muted">Tutorial link coming soon.</p>'
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
+    related = [x for x in designs if x is not d][:3]
+    prev_d = designs[i - 1] if i > 0 else None
+    next_d = designs[i + 1] if i + 1 < len(designs) else None
+    pn = '<nav class="prevnext">'
+    pn += f'<a href="/{prev_d["slug"]}/"><small>Previous</small>{e(prev_d["title"])}</a>' if prev_d else "<span></span>"
+    pn += f'<a class="next" href="/{next_d["slug"]}/"><small>Next</small>{e(next_d["title"])}</a>' if next_d else "<span></span>"
+    pn += "</nav>"
+
+    schema = {
+        "@context": "https://schema.org", "@type": "HowTo", "name": d["title"],
+        "description": d["summary"], "totalTime": None,
+        "supply": [{"@type": "HowToSupply", "name": m} for m in d["materials"]],
+        "step": [{"@type": "HowToStep", "text": s} for s in d["steps"]],
+    }
+    schema.pop("totalTime")
+    head = f'<script type="application/ld+json">{json.dumps(schema)}</script>'
+
+    body = f"""<article class="wrap post">
+  <nav class="crumbs"><a href="/">Home</a> / <span>{e(d['category'])}</span></nav>
+  <h1>{e(d['title'])}</h1>
+  <p class="date">{fmt_date(d['date'])}</p>
+  {picture(d)}
+  <div class="intro">{"".join(f"<p>{e(p)}</p>" for p in d['intro'])}</div>
+
+  <ul class="facts">
+    <li><small>Difficulty</small>{e(d['difficulty'])}</li>
+    <li><small>Time</small>{e(d['time'])}</li>
+    <li><small>Drying</small>{e(d['drying'])}</li>
+    <li><small>Cost</small>{e(d['cost'])}</li>
+  </ul>
+
+  <a class="jump" href="#tutorial">Jump to tutorial &darr;</a>
+
+  {ad_slot('top')}
+
+  <h2>What You'll Need</h2>
+  <ul class="checklist">{li(d['materials'])}</ul>
+
+  <h2>Important Details</h2>
+  <ul class="notes">{li(d['details'])}</ul>
+
+  {ad_slot('middle')}
+
+  <h2>How It's Made (Quick Overview)</h2>
+  <ol class="steps">{li(d['steps'])}</ol>
+
+  <section class="tutorial" id="tutorial">
+    <h2>Step-by-Step Tutorial</h2>
+    <p>Follow the full tutorial for every step, with close-ups of the shaping and finishing.</p>
+    {tut}
+  </section>
+
+  {f'<h2>Questions</h2><div class="faq">{faq}</div>' if faq else ''}
+
+  {ad_slot('bottom')}
+
+  <section class="related">
+    <h3>More Clay Ideas You'll Love</h3>
+    <div class="grid small">{"".join(card(x) for x in related)}</div>
+  </section>
+  {pn}
+</article>"""
+    return page(f"{d['title']} | {SITE['name']}", d["summary"], body, f"/{d['slug']}/", head)
+
+
+def simple_page(slug, title, description, inner):
+    body = f'<article class="wrap post prose"><h1>{e(title)}</h1>{inner}</article>'
+    return page(f"{title} | {SITE['name']}", description, body, f"/{slug}/")
+
+
+def write(rel, content):
+    if rel.endswith(".html"):
+        content = content.replace('href="/', f'href="{SITE["base"]}/').replace('src="/', f'src="{SITE["base"]}/')
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+
+
+def main():
+    designs = json.loads((ROOT / "src" / "designs.json").read_text(encoding="utf-8"))
+    designs.sort(key=lambda d: d["date"], reverse=True)
+
+    cats = sorted({d["category"] for d in designs})
+    chips = '<button class="chip active" data-cat="all">All</button>' + "".join(
+        f'<button class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
+    cards = "".join(card(d).replace('<a class="card"', f'<a class="card" data-cat="{e(d["category"])}"', 1)
+                    for d in designs)
+    home = f"""<section class="hero">
+  <div class="wrap">
+    <h1>Cozy air-dry clay ideas<br>you can make at home</h1>
+    <p>Pick a design you love, see what you need, and follow an easy step-by-step tutorial. No kiln, no special tools.</p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="chips">{chips}</div>
+  <div class="grid">{cards}</div>
+  {ad_slot('home')}
+</section>
+<script>
+document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
+  document.querySelectorAll('.chip').forEach(function(x){{x.classList.remove('active')}});b.classList.add('active');
+  var c=b.dataset.cat;document.querySelectorAll('.grid .card').forEach(function(k){{k.style.display=(c==='all'||k.dataset.cat===c)?'':'none'}});
+}}}});
+</script>"""
+    write("index.html", page(f"{SITE['name']} | {SITE['tagline']}",
+                             "Air-dry clay design ideas with materials lists, tips, and easy tutorials.", home, "/"))
+
+    for i, d in enumerate(designs):
+        write(f"{d['slug']}/index.html", design_page(d, designs, i))
+
+    for slug, (title, desc, inner) in PAGES.items():
+        write(f"{slug}/index.html", simple_page(slug, title, desc, inner))
+
+    urls = ["/"] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    write("sitemap.xml", sitemap)
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
+    if SITE["adsense_client"]:
+        pub = SITE["adsense_client"].replace("ca-", "")
+        write("ads.txt", f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
+    print(f"Built {len(designs)} designs + {len(PAGES)} pages into {OUT}")
+
+
+PAGES = {
+    "about": ("About ClayCraft", "Who we are and what ClayCraft is about.", f"""
+<p>Hi, and welcome to {SITE['name']}! This is a small, cozy corner of the internet for anyone who loves making things with air-dry clay.</p>
+<p>Every design on this site is picked because it is beginner friendly, affordable, and made with materials you can find at any craft store. For each design you will find a clear description, a full list of what you need, the details that matter most (like drying times and how to avoid cracks), and a link to a step-by-step tutorial.</p>
+<p>You can find new ideas every week on our <a href="{SITE['pinterest']}" target="_blank" rel="noopener">Pinterest page</a>.</p>
+<p>Have a question or an idea for a design? <a href="/contact/">Get in touch</a>.</p>"""),
+    "contact": ("Contact", "Get in touch with ClayCraft.", f"""
+<p>We'd love to hear from you, whether it is a question about a design, a tutorial suggestion, or a collaboration idea.</p>
+<p>Email: <a href="mailto:{SITE['contact_email']}">{SITE['contact_email']}</a></p>
+<p>We usually reply within 2 to 3 business days.</p>"""),
+    "privacy-policy": ("Privacy Policy", "How ClayCraft collects and uses information.", f"""
+<p><em>Last updated: {date.today().strftime('%B %-d, %Y')}</em></p>
+<p>This Privacy Policy explains how {SITE['name']} ("we", "us") collects, uses, and protects information when you visit {SITE['url']}.</p>
+<h2>Information we collect</h2>
+<p>We do not ask you to create an account or share personal information to use this site. If you email us, we receive your email address and message and use them only to reply.</p>
+<p>Like most websites, our hosting provider may automatically log basic technical information such as your IP address, browser type, and pages visited.</p>
+<h2>Cookies and advertising</h2>
+<p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
+<p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+<p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
+<p>Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+<h2>Analytics</h2>
+<p>We may use privacy-friendly analytics to understand which pages are popular. This data is aggregated and does not identify you.</p>
+<h2>External links</h2>
+<p>Our pages link to tutorials and sites we do not control, such as YouTube and Pinterest. Their own privacy policies apply when you visit them.</p>
+<h2>Children's privacy</h2>
+<p>This site is not directed at children under 13, and we do not knowingly collect information from them.</p>
+<h2>Your rights</h2>
+<p>Depending on where you live (for example California or the EU), you may have the right to access or delete data about you. Contact us and we will help.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:{SITE['contact_email']}">{SITE['contact_email']}</a>.</p>"""),
+    "terms": ("Terms of Use", "Terms for using the ClayCraft website.", f"""
+<p>By using {SITE['name']}, you agree to these terms.</p>
+<h2>Content</h2>
+<p>The text and photos on this site belong to {SITE['name']} unless stated otherwise. You are welcome to share a link and one photo with credit, but please do not copy full posts.</p>
+<h2>Safety</h2>
+<p>Crafts involve tools, paint, and sometimes candles. Follow product safety labels, supervise children, and use your own judgment. Air-dry clay items are not food safe or waterproof.</p>
+<h2>External links</h2>
+<p>We link to tutorials made by others. We are not responsible for their content.</p>
+<h2>Changes</h2>
+<p>We may update these terms at any time. The latest version is always on this page.</p>"""),
+}
+
+if __name__ == "__main__":
+    main()

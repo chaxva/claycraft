@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chaxva.github.io/claycraft/sitemap.xml
