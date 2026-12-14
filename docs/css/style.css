@@ -104,6 +104,9 @@ img { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   body { font-size: 17px; }
   .nav { gap: 14px; }
-  .nav a:not(.pin-btn) { display: none; }
+  .nav a { font-size: .85rem; }
+  .nav a[href$="/claycraft/"], .nav a[href="/"] { display: none; }
+  .pin-btn { padding: 6px 12px; }
+  .logo { font-size: 1.15rem; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }

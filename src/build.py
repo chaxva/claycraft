@@ -67,6 +67,7 @@ def page(title, description, body, canonical, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 {ads}
 {extra_head}
@@ -236,6 +237,10 @@ document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
 
     for i, d in enumerate(designs):
         write(f"{d['slug']}/index.html", design_page(d, designs, i))
+
+    nf = ('<section class="wrap post prose" style="text-align:center"><h1>Page not found</h1>'
+          '<p>Sorry, this page does not exist or was moved.</p><p><a class="btn" href="/">See all designs</a></p></section>')
+    write("404.html", page(f"Page not found | {SITE['name']}", "Page not found.", nf, "/404.html"))
 
     for slug, (title, desc, inner) in PAGES.items():
         write(f"{slug}/index.html", simple_page(slug, title, desc, inner))
