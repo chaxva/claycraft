@@ -68,6 +68,7 @@ def page(title, description, body, canonical, extra_head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 {ads}
 {extra_head}
@@ -76,7 +77,7 @@ def page(title, description, body, canonical, extra_head=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{SITE['name']}</a>
+    <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Clay<span class="clay">Craft</span></span></a>
     <nav class="nav">
       <a href="/">Designs</a>
       <a href="/about/">About</a>
@@ -91,7 +92,7 @@ def page(title, description, body, canonical, extra_head=""):
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{SITE['name']}</a>
+      <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Clay<span class="clay">Craft</span></span></a>
       <p>{SITE['tagline']}.</p>
     </div>
     <nav class="footer-nav">
