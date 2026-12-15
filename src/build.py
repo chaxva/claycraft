@@ -156,7 +156,7 @@ def design_page(d, designs, i):
   <ul class="facts">
     <li><small>Difficulty</small>{e(d['difficulty'])}</li>
     <li><small>Time</small>{e(d['time'])}</li>
-    <li><small>Drying</small>{e(d['drying'])}</li>
+    <li><small>{e(d.get('drying_label', 'Drying'))}</small>{e(d['drying'])}</li>
     <li><small>Cost</small>{e(d['cost'])}</li>
   </ul>
 
