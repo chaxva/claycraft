@@ -111,3 +111,9 @@ img { max-width: 100%; display: block; }
   .logo { font-size: 1.15rem; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
+.hero-img.full { aspect-ratio: auto; max-height: none; max-width: 640px; display: block; margin: 0 auto 24px; object-fit: contain; }
+.idea { background: var(--paper); border-radius: var(--radius); padding: 6px 24px 18px; margin: 28px 0; }
+.idea h3 { font-size: 1.3rem; display: flex; align-items: center; gap: 12px; }
+.idea .num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--clay); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+.idea-img { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; margin: 0 auto 12px; }
+.idea-about { color: var(--muted); }
