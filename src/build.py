@@ -42,6 +42,8 @@ def ad_slot(name):
 
 
 def picture(d, cls="hero-img"):
+    if d.get("image") and cls == "hero-img" and d.get("image_full"):
+        return f'<img class="{cls} full" src="/images/{e(d["image"])}" alt="{e(d["image_alt"])}">'
     if d.get("image"):
         return f'<img class="{cls}" src="/images/{e(d["image"])}" alt="{e(d["image_alt"])}" loading="lazy">'
     return (f'<div class="{cls} img-placeholder" role="img" aria-label="{e(d["image_alt"])}">'
@@ -128,6 +130,29 @@ def design_page(d, designs, i):
                f'{e(d["tutorial_label"])} &rarr;</a>')
     else:
         tut = '<p class="muted">Tutorial link coming soon.</p>'
+    ideas = d.get("ideas", [])
+    if ideas:
+        jump = f'<a class="jump" href="#ideas">Jump to the {len(ideas)} ideas &darr;</a>'
+        blocks = []
+        for n, it in enumerate(ideas, 1):
+            blocks.append(f'''<section class="idea" id="idea-{n}">
+    <h3><span class="num">{n}</span>{e(it["name"])}</h3>
+    <img class="idea-img" src="/images/{e(it["image"])}" alt="{e(it["image_alt"])}" loading="lazy">
+    <p class="idea-about">{e(it["about"])}</p>
+    <ol class="steps">{li(it["steps"])}</ol>
+  </section>''')
+            if n % 3 == 0 and n < len(ideas):
+                blocks.append(ad_slot(f"idea{n}"))
+        ideas_html = f'<section id="ideas"><h2>The {len(ideas)} Ideas, Step by Step</h2>{"".join(blocks)}</section>'
+        tut_html = ""
+    else:
+        jump = '<a class="jump" href="#tutorial">Jump to tutorial &darr;</a>'
+        ideas_html = ""
+        tut_html = f'''<section class="tutorial" id="tutorial">
+    <h2>Step-by-Step Tutorial</h2>
+    <p>Follow the full tutorial for every step, with close-ups of the shaping and finishing.</p>
+    {tut}
+  </section>'''
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
     related = [x for x in designs if x is not d][:3]
     prev_d = designs[i - 1] if i > 0 else None
@@ -160,7 +185,7 @@ def design_page(d, designs, i):
     <li><small>Cost</small>{e(d['cost'])}</li>
   </ul>
 
-  <a class="jump" href="#tutorial">Jump to tutorial &darr;</a>
+  {jump}
 
   {ad_slot('top')}
 
@@ -175,11 +200,8 @@ def design_page(d, designs, i):
   <h2>How It's Made (Quick Overview)</h2>
   <ol class="steps">{li(d['steps'])}</ol>
 
-  <section class="tutorial" id="tutorial">
-    <h2>Step-by-Step Tutorial</h2>
-    <p>Follow the full tutorial for every step, with close-ups of the shaping and finishing.</p>
-    {tut}
-  </section>
+  {ideas_html}
+  {tut_html}
 
   {f'<h2>Questions</h2><div class="faq">{faq}</div>' if faq else ''}
 
