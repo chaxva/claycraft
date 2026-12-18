@@ -15,8 +15,8 @@ OUT = ROOT / "docs"
 SITE = {
     "name": "ClayCraft",
     "tagline": "Cozy air-dry clay ideas and easy tutorials",
-    "url": "https://chaxva.github.io/claycraft",  # change to the real domain later
-    "base": "/claycraft",                     # path prefix; set to "" on a custom domain
+    "url": "https://hyggemakers.com",
+    "base": "",                               # path prefix ("" on the custom domain)
     "pinterest": "https://www.pinterest.com/g2collective2001/",
     "contact_email": "g2collective2001@gmail.com",
     "adsense_client": "",                     # TODO: e.g. "ca-pub-1234567890123456" after AdSense approval
@@ -272,6 +272,7 @@ document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sitemap)
+    write("CNAME", "hyggemakers.com\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
     if SITE["adsense_client"]:
         pub = SITE["adsense_client"].replace("ca-", "")
