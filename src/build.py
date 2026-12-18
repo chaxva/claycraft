@@ -17,7 +17,7 @@ SITE = {
     "tagline": "Cozy handmade craft ideas and easy tutorials",
     "url": "https://hyggemakers.com",
     "base": "",                               # path prefix ("" on the custom domain)
-    "pinterest": "https://www.pinterest.com/g2collective2001/",
+    "pinterest": "https://www.pinterest.com/hyggemakers/",
     "contact_email": "g2collective2001@gmail.com",
     "adsense_client": "",                     # TODO: e.g. "ca-pub-1234567890123456" after AdSense approval
     "year": date.today().year,
