@@ -1,4 +1,4 @@
-"""Build the ClayCraft static site.
+"""Build the HyggeMakers static site.
 
 Usage:  python3 src/build.py
 Reads src/designs.json and writes HTML into docs/ (served by GitHub Pages).
@@ -13,8 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 
 SITE = {
-    "name": "ClayCraft",
-    "tagline": "Cozy air-dry clay ideas and easy tutorials",
+    "name": "HyggeMakers",
+    "tagline": "Cozy handmade craft ideas and easy tutorials",
     "url": "https://hyggemakers.com",
     "base": "",                               # path prefix ("" on the custom domain)
     "pinterest": "https://www.pinterest.com/g2collective2001/",
@@ -79,7 +79,7 @@ def page(title, description, body, canonical, extra_head=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Clay<span class="clay">Craft</span></span></a>
+    <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
     <nav class="nav">
       <a href="/">Designs</a>
       <a href="/about/">About</a>
@@ -94,7 +94,7 @@ def page(title, description, body, canonical, extra_head=""):
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Clay<span class="clay">Craft</span></span></a>
+      <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
       <p>{SITE['tagline']}.</p>
     </div>
     <nav class="footer-nav">
@@ -281,16 +281,16 @@ document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
 
 
 PAGES = {
-    "about": ("About ClayCraft", "Who we are and what ClayCraft is about.", f"""
-<p>Hi, and welcome to {SITE['name']}! This is a small, cozy corner of the internet for anyone who loves making things with air-dry clay.</p>
+    "about": ("About HyggeMakers", "Who we are and what HyggeMakers is about.", f"""
+<p>Hi, and welcome to {SITE['name']}! This is a small, cozy corner of the internet for anyone who loves making things by hand. We started with air-dry and polymer clay, and more crafts are on the way.</p>
 <p>Every design on this site is picked because it is beginner friendly, affordable, and made with materials you can find at any craft store. For each design you will find a clear description, a full list of what you need, the details that matter most (like drying times and how to avoid cracks), and a link to a step-by-step tutorial.</p>
 <p>You can find new ideas every week on our <a href="{SITE['pinterest']}" target="_blank" rel="noopener">Pinterest page</a>.</p>
 <p>Have a question or an idea for a design? <a href="/contact/">Get in touch</a>.</p>"""),
-    "contact": ("Contact", "Get in touch with ClayCraft.", f"""
+    "contact": ("Contact", "Get in touch with HyggeMakers.", f"""
 <p>We'd love to hear from you, whether it is a question about a design, a tutorial suggestion, or a collaboration idea.</p>
 <p>Email: <a href="mailto:{SITE['contact_email']}">{SITE['contact_email']}</a></p>
 <p>We usually reply within 2 to 3 business days.</p>"""),
-    "privacy-policy": ("Privacy Policy", "How ClayCraft collects and uses information.", f"""
+    "privacy-policy": ("Privacy Policy", "How HyggeMakers collects and uses information.", f"""
 <p><em>Last updated: {date.today().strftime('%B %-d, %Y')}</em></p>
 <p>This Privacy Policy explains how {SITE['name']} ("we", "us") collects, uses, and protects information when you visit {SITE['url']}.</p>
 <h2>Information we collect</h2>
@@ -311,7 +311,7 @@ PAGES = {
 <p>Depending on where you live (for example California or the EU), you may have the right to access or delete data about you. Contact us and we will help.</p>
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:{SITE['contact_email']}">{SITE['contact_email']}</a>.</p>"""),
-    "terms": ("Terms of Use", "Terms for using the ClayCraft website.", f"""
+    "terms": ("Terms of Use", "Terms for using the HyggeMakers website.", f"""
 <p>By using {SITE['name']}, you agree to these terms.</p>
 <h2>Content</h2>
 <p>The text and photos on this site belong to {SITE['name']} unless stated otherwise. You are welcome to share a link and one photo with credit, but please do not copy full posts.</p>
