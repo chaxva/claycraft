@@ -27,7 +27,7 @@ img { max-width: 100%; display: block; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
 .logo-mark { width: 34px; height: 34px; margin-right: 2px; }
-.logo .clay { color: var(--clay); }
+.logo .clay { color: #7d9a78; }
 .nav { display: flex; gap: 22px; align-items: center; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .nav a:hover { color: var(--clay); }
