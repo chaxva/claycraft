@@ -1,5 +1,81 @@
 [
  {
+  "slug": "sashiko-juji-hanazashi-pattern",
+  "section": "sashiko",
+  "title": "Juji Hanazashi Sashiko Pattern for Beginners (Cross Flower)",
+  "category": "Sashiko Patterns",
+  "date": "2026-12-20",
+  "image": "sashiko-juji-hanazashi-pattern.jpg",
+  "image_alt": "Square of cream linen stitched with an indigo juji hanazashi sashiko pattern: a diagonal lattice with a small cross flower in every diamond",
+  "summary": "Juji hanazashi, the cross flower pattern, is one of the easiest traditional sashiko designs to start with. Straight running stitches on a simple grid build a lattice of diamonds with a little four-petal flower in each one. Perfect for a coaster, a notebook cover or a first sampler.",
+  "difficulty": "Beginner",
+  "time": "2 to 3 hours",
+  "drying": "",
+  "cost": "Under $15",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "2 to 3 hours"
+   ],
+   [
+    "Grid",
+    "5 mm (1/4 inch) squares"
+   ],
+   [
+    "Cost",
+    "Under $15"
+   ]
+  ],
+  "intro": [
+   "Juji hanazashi means cross flower stitch. It belongs to the hanazashi family of sashiko patterns, where small stitches are placed on a grid so that together they form flowers and crosses. You only ever stitch straight lines, so it is a gentle first pattern for complete beginners.",
+   "The video tutorial by The Green Wrapper on YouTube shows the whole piece from start to finish on a 20 x 20 square grid with 5 mm (1/4 inch) squares, and turns the finished panel into a small notebook cover. The photo here is an illustration of the finished pattern."
+  ],
+  "materials": [
+   "A square of tightly woven cotton or linen, about 15 x 15 cm (6 x 6 in), or a pre-printed sashiko panel",
+   "Sashiko thread (or 3 to 6 strands of embroidery floss) in a contrasting color",
+   "A long sashiko needle (an embroidery needle also works)",
+   "A ruler and a fabric marker or chalk pencil that washes out",
+   "Small sharp scissors",
+   "Optional: a thimble and an iron"
+  ],
+  "details": [
+   "Mark the grid carefully before you stitch. Every stitch starts and ends on a grid point, so a neat grid gives a neat pattern.",
+   "Work row by row in one direction first, then the other direction. Keep the stitches on the front a little longer than the gaps on the back, which is the classic sashiko look.",
+   "Do not pull the thread tight. Leave a little slack at the end of each row and gently smooth the fabric so it does not pucker.",
+   "Never let two stitches touch where lines cross. Leave a tiny gap at every crossing point, so the crosses look crisp.",
+   "Light fabric with dark indigo thread is easiest to see while you learn. Traditional sashiko uses white thread on indigo fabric, like the piece in the video.",
+   "When you finish, wash out or iron away the marker lines as the marker package says."
+  ],
+  "steps": [
+   "Cut your fabric and mark a square grid of 5 mm (1/4 inch) lines, 20 squares each way.",
+   "Thread the needle with a comfortable length of sashiko thread and secure the end.",
+   "Stitch the first set of lines across the grid, row by row, following the tutorial order.",
+   "Turn the fabric and stitch the second set of lines so they cross the first ones and form the lattice.",
+   "Add the small cross flowers in the open spaces, checking that each one is centered.",
+   "Remove the grid lines, press gently, and use the panel as a coaster, patch or notebook cover."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=CC8xSZ1Yr1M",
+  "tutorial_label": "Watch the juji hanazashi tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "What does juji hanazashi mean?",
+    "Juji means cross and hanazashi means flower stitch. The name describes the little four-petal crosses that appear between the stitched lines."
+   ],
+   [
+    "Can I use regular embroidery floss?",
+    "Yes. Use 3 to 6 strands of embroidery floss together. Sashiko thread is thicker and less shiny, which gives the classic look, but floss is fine for practice."
+   ],
+   [
+    "What can I make with this pattern?",
+    "A coaster, a small pouch, a notebook cover, a patch for visible mending on jeans, or a framed sampler. The square panel is a great size for a first project."
+   ]
+  ]
+ },
+ {
   "slug": "polymer-clay-lotus-candle-holder",
   "title": "Lotus Flower Candle Holder (Easy Polymer Clay DIY)",
   "category": "Home Decor",
