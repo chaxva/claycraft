@@ -4,6 +4,7 @@ Usage:  python3 src/build.py
 Reads src/designs.json and writes HTML into docs/ (served by GitHub Pages).
 To add a design: add an entry to designs.json (and its photo to docs/images/), then run the build again.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -59,6 +60,10 @@ def pin_url(section=None):
 
 e = html.escape
 
+# Cache-busting: the stylesheet URL changes whenever style.css changes,
+# so browsers never mix new HTML with an old cached stylesheet.
+CSS_VER = hashlib.md5((ROOT / "docs" / "css" / "style.css").read_bytes()).hexdigest()[:8]
+
 
 def fmt_date(iso):
     return date.fromisoformat(iso).strftime("%B %-d, %Y")
@@ -105,7 +110,7 @@ def page(title, description, body, canonical, extra_head="", section=None):
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v={CSS_VER}">
 {ads}
 {extra_head}
 </head>
