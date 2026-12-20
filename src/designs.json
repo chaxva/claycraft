@@ -1,5 +1,81 @@
 [
  {
+  "slug": "sashiko-shippo-tsunagi-pattern",
+  "section": "sashiko",
+  "title": "Shippo Tsunagi Sashiko Pattern for Beginners (Overlapping Circles)",
+  "category": "Sashiko Patterns",
+  "date": "2026-12-20",
+  "image": "sashiko-shippo-tsunagi-pattern.jpg",
+  "image_alt": "Square of cream cotton stitched with an indigo shippo tsunagi sashiko pattern of overlapping circles in neat running stitch",
+  "summary": "Shippo tsunagi, the seven treasures pattern, is made of overlapping circles that form little petals and four-pointed stars. All the lines connect, so you can stitch long wavy rows from corner to corner. A classic, beginner-friendly sashiko pattern for a dishcloth, a tote bag or a denim jacket.",
+  "difficulty": "Beginner",
+  "time": "3 to 4 hours",
+  "drying": "",
+  "cost": "Under $15",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "3 to 4 hours"
+   ],
+   [
+    "Circle",
+    "8 cm (about 3 in) template"
+   ],
+   [
+    "Cost",
+    "Under $15"
+   ]
+  ],
+  "intro": [
+   "Shippo tsunagi (also written shippou tsunagi) means linked seven treasures. It is a pattern of overlapping circles: where the circles cross, they make pointed petal shapes and small four-pointed stars. Because every line is connected, it is one of the easiest traditional sashiko patterns to stitch.",
+   "In the video tutorial by The Green Wrapper on YouTube, she shows how to draw the pattern yourself on sarashi cotton with a simple grid and a circle template, and then stitches it in long diagonal rows. The photo here is an illustration of the finished pattern."
+  ],
+  "materials": [
+   "Sarashi cotton or another light, loosely woven cotton (in the video: 35 cm wide, cut 72 cm long and folded in half)",
+   "Sashiko thread in a contrasting color",
+   "A long sashiko needle and a thimble",
+   "A circle template, about 8 cm (3 in) across, or anything round to trace",
+   "A ruler and a fabric marker that washes out",
+   "Small sharp scissors"
+  ],
+  "details": [
+   "Make the grid squares the same size as the radius of your circle. With an 8 cm circle the grid squares are 4 cm, and the circles line up perfectly.",
+   "Mark a 1 cm seam allowance on the short sides and a center line before you draw the grid, so the pattern sits straight on the fabric.",
+   "Draw a full row of circles first, then add circles next to them until the area is filled.",
+   "Stitch along the wavy lines diagonally from one corner to the opposite corner. Because all the lines connect, you can work long rows with few starts and stops.",
+   "Try not to stitch right over a point where several lines meet. Leave a tiny gap there so the crossings stay neat.",
+   "Once you know the basic pattern, you can change thread color on some lines to make the flower shapes stand out and create your own variation."
+  ],
+  "steps": [
+   "Cut and prepare the fabric, and mark the seam allowance and center lines.",
+   "Draw a square grid with squares the same size as the circle's radius.",
+   "Trace the circles on the grid, using the grid points to place each one.",
+   "Stitch the wavy lines diagonally across the fabric in one direction.",
+   "Turn the fabric and stitch the wavy lines in the other direction.",
+   "Remove the marker lines, finish the edges and use the piece as a dishcloth, bag panel or patch."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=TqUhfljrNwY&t=7s",
+  "tutorial_label": "Watch the shippo tsunagi tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "What does shippo tsunagi mean?",
+    "Shippo means seven treasures, a Buddhist idea of precious things, and tsunagi means linked. The endlessly connected circles are a wish for harmony and good relationships."
+   ],
+   [
+    "What size circle should I use?",
+    "Any size works. The video uses an 8 cm (about 3 in) circle with a 4 cm grid. Smaller circles look more delicate but take longer to stitch."
+   ],
+   [
+    "Is shippo tsunagi good for beginners?",
+    "Yes. All the lines connect into long wavy rows, so it is easy to keep your stitches even. It is a good second or third pattern after simple straight-line designs."
+   ]
+  ]
+ },
+ {
   "slug": "sashiko-juji-hanazashi-pattern",
   "section": "sashiko",
   "title": "Juji Hanazashi Sashiko Pattern for Beginners (Cross Flower)",

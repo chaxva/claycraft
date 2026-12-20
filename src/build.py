@@ -194,7 +194,7 @@ def design_page(d, designs, i):
         ideas_html = ""
         tut_html = f'''<section class="tutorial" id="tutorial">
     <h2>Step-by-Step Tutorial</h2>
-    <p>Follow the full tutorial for every step, with close-ups of the shaping and finishing.</p>
+    <p>Follow the full tutorial for every step, with close-ups of every step.</p>
     {tut}
   </section>'''
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
