@@ -114,9 +114,11 @@ def page(title, description, body, canonical, extra_head="", section=None):
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
+    <nav class="nav-sections" aria-label="Sections">
+      <a class="sec-pill pill-clay{' on' if section == 'clay' else ''}" href="/clay/">Clay</a>
+      <a class="sec-pill pill-sashiko{' on' if section == 'sashiko' else ''}" href="/sashiko/">Sashiko</a>
+    </nav>
     <nav class="nav">
-      <a class="nav-sec nav-clay{' on' if section == 'clay' else ''}" href="/clay/">Clay</a>
-      <a class="nav-sec nav-sashiko{' on' if section == 'sashiko' else ''}" href="/sashiko/">Sashiko</a>
       <a class="nav-extra" href="/about/">About</a>
       <a class="nav-extra" href="/contact/">Contact</a>
       <a class="pin-btn" href="{pin_url(section)}" target="_blank" rel="noopener">Pinterest</a>
