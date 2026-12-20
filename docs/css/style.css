@@ -132,10 +132,6 @@ img { max-width: 100%; display: block; }
 .idea-about { color: var(--muted); }
 
 /* sections */
-.nav-sec { position: relative; }
-.nav-sec.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 3px; background: var(--accent); }
-.nav .nav-clay:hover { color: var(--clay); }
-.nav .nav-sashiko:hover { color: var(--indigo); }
 .eyebrow { display: inline-block; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); background: var(--paper); padding: 4px 14px; border-radius: 999px; margin-bottom: 14px; }
 .hero-site { background: linear-gradient(160deg, var(--sage-soft), var(--bg)); }
 .hero-sashiko {
@@ -169,4 +165,17 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 420px) {
   .header-inner .logo > span { display: none; }
+}
+
+/* section pills in the header, centered between logo and nav */
+.nav-sections { flex: 1; display: flex; justify-content: center; gap: 12px; }
+.sec-pill { color: #fff; text-decoration: none; font-weight: 800; font-size: .95rem; padding: 7px 20px; border-radius: 999px; transition: transform .15s, box-shadow .15s; }
+.sec-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(60, 50, 40, .18); }
+.pill-clay { background: var(--clay); }
+.pill-sashiko { background: var(--indigo); }
+.pill-clay.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--clay); }
+.pill-sashiko.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--indigo); }
+@media (max-width: 640px) {
+  .nav-sections { gap: 8px; }
+  .sec-pill { padding: 5px 12px; font-size: .85rem; }
 }
