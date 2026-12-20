@@ -40,7 +40,7 @@ SECTIONS = {
     },
     "sashiko": {
         "name": "Sashiko",
-        "pinterest": "",                       # TODO: the Sashiko Pinterest account URL once it exists
+        "pinterest": "https://www.pinterest.com/sashikospace/",
         "title": "Sashiko Ideas",
         "h1": "Calm sashiko stitching<br>for beginners",
         "lead": "Japanese sashiko patterns and visible mending ideas. Pick a design, see what you need, and follow an easy step-by-step tutorial.",
@@ -200,9 +200,11 @@ def design_page(d, designs, i):
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
     sec = sec_of(d)
     S = SECTIONS[sec]
-    related = [x for x in designs if x is not d][:3]
-    prev_d = designs[i - 1] if i > 0 else None
-    next_d = designs[i + 1] if i + 1 < len(designs) else None
+    same = [x for x in designs if sec_of(x) == sec]   # related + prev/next stay inside the section
+    related = [x for x in same if x is not d][:3]
+    j = same.index(d)
+    prev_d = same[j - 1] if j > 0 else None
+    next_d = same[j + 1] if j + 1 < len(same) else None
     pn = '<nav class="prevnext">'
     pn += f'<a href="/{prev_d["slug"]}/"><small>Previous</small>{e(prev_d["title"])}</a>' if prev_d else "<span></span>"
     pn += f'<a class="next" href="/{next_d["slug"]}/"><small>Next</small>{e(next_d["title"])}</a>' if next_d else "<span></span>"
