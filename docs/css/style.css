@@ -179,3 +179,9 @@ img { max-width: 100%; display: block; }
   .nav-sections { gap: 8px; }
   .sec-pill { padding: 5px 12px; font-size: .85rem; }
 }
+
+.tablewrap { overflow-x: auto; }
+table.sizes { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-size: .97rem; }
+table.sizes th, table.sizes td { text-align: left; padding: 9px 10px; border-bottom: 1px dashed var(--line); }
+table.sizes th { color: var(--sage); font-weight: 800; border-bottom: 2px solid var(--line); }
+table.sizes td:first-child { font-weight: 700; }

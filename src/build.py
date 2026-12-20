@@ -210,6 +210,15 @@ def design_page(d, designs, i):
     pn += f'<a class="next" href="/{next_d["slug"]}/"><small>Next</small>{e(next_d["title"])}</a>' if next_d else "<span></span>"
     pn += "</nav>"
 
+    sz = d.get("sizes")
+    if sz:
+        th = "".join(f"<th>{e(h)}</th>" for h in sz["head"])
+        trs = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in sz["rows"])
+        note = f'<p class="muted">{e(sz["note"])}</p>' if sz.get("note") else ""
+        sizes_html = f'<h2>{e(sz["title"])}</h2><div class="tablewrap"><table class="sizes"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>{note}'
+    else:
+        sizes_html = ""
+
     facts_list = d.get("facts") or [
         ["Difficulty", d["difficulty"]], ["Time", d["time"]],
         [d.get("drying_label", "Drying"), d["drying"]], ["Cost", d["cost"]]]
@@ -239,6 +248,8 @@ def design_page(d, designs, i):
 
   <h2>What You'll Need</h2>
   <ul class="checklist">{li(d['materials'])}</ul>
+
+  {sizes_html}
 
   <h2>Important Details</h2>
   <ul class="notes">{li(d['details'])}</ul>
