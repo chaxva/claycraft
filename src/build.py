@@ -304,7 +304,12 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
     for key, S in SECTIONS.items():
         items = by_sec[key]
         inner = grid_with_chips(items) if items else f'<p class="empty">{e(S["empty"])}</p>'
+        # sashiko hub: the patterns "stitch themselves in" once, then hold on the last frame
+        video = ('<video class="hero-video" autoplay muted playsinline preload="auto" '
+                 'poster="/media/sashiko-patterns-poster.jpg" aria-hidden="true">'
+                 '<source src="/media/sashiko-patterns.mp4" type="video/mp4"></video>') if key == "sashiko" else ""
         hub = f"""<section class="hero hero-{key}">
+  {video}
   <div class="wrap">
     <span class="eyebrow">{e(S['name'])}</span>
     <h1>{S['h1']}</h1>
