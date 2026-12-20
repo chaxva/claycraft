@@ -23,6 +23,40 @@ SITE = {
     "year": date.today().year,
 }
 
+# Site sections. Each design in designs.json has "section" (default "clay").
+# Design pages stay at /<slug>/ so links already pinned on Pinterest keep working;
+# each section gets a hub page at /<key>/.
+SECTIONS = {
+    "clay": {
+        "name": "Clay",
+        "pinterest": "https://www.pinterest.com/hyggemakers/",
+        "title": "Clay Ideas",
+        "h1": "Cozy clay ideas<br>you can make at home",
+        "lead": "Air-dry and polymer clay designs. Pick one you love, see what you need, and follow an easy step-by-step tutorial.",
+        "blurb": "Air-dry and polymer clay trinket dishes, ornaments, charms and cozy home decor.",
+        "description": "Air-dry and polymer clay design ideas with materials lists, tips, and easy tutorials.",
+        "empty": "New clay designs are on the way.",
+    },
+    "sashiko": {
+        "name": "Sashiko",
+        "pinterest": "",                       # TODO: the Sashiko Pinterest account URL once it exists
+        "title": "Sashiko Ideas",
+        "h1": "Calm sashiko stitching<br>for beginners",
+        "lead": "Japanese sashiko patterns and visible mending ideas. Pick a design, see what you need, and follow an easy step-by-step tutorial.",
+        "blurb": "Japanese running-stitch patterns, visible mending and simple stitched gifts.",
+        "description": "Sashiko embroidery patterns and visible mending ideas with materials lists, tips, and easy tutorials.",
+        "empty": "The first sashiko patterns are coming soon. Check back shortly!",
+    },
+}
+
+
+def sec_of(d):
+    return d.get("section", "clay")
+
+
+def pin_url(section=None):
+    return (SECTIONS.get(section) or {}).get("pinterest") or SITE["pinterest"]
+
 e = html.escape
 
 
@@ -50,7 +84,7 @@ def picture(d, cls="hero-img"):
             f'<span>{e(d["category"])}</span></div>')
 
 
-def page(title, description, body, canonical, extra_head=""):
+def page(title, description, body, canonical, extra_head="", section=None):
     ads = ""
     if SITE["adsense_client"]:
         ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
@@ -75,16 +109,17 @@ def page(title, description, body, canonical, extra_head=""):
 {ads}
 {extra_head}
 </head>
-<body>
+<body class="theme-{section or 'site'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
     <nav class="nav">
-      <a href="/">Designs</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
-      <a class="pin-btn" href="{SITE['pinterest']}" target="_blank" rel="noopener">Pinterest</a>
+      <a class="nav-sec nav-clay{' on' if section == 'clay' else ''}" href="/clay/">Clay</a>
+      <a class="nav-sec nav-sashiko{' on' if section == 'sashiko' else ''}" href="/sashiko/">Sashiko</a>
+      <a class="nav-extra" href="/about/">About</a>
+      <a class="nav-extra" href="/contact/">Contact</a>
+      <a class="pin-btn" href="{pin_url(section)}" target="_blank" rel="noopener">Pinterest</a>
     </nav>
   </div>
 </header>
@@ -98,6 +133,8 @@ def page(title, description, body, canonical, extra_head=""):
       <p>{SITE['tagline']}.</p>
     </div>
     <nav class="footer-nav">
+      <a href="/clay/">Clay</a>
+      <a href="/sashiko/">Sashiko</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
@@ -112,7 +149,7 @@ def page(title, description, body, canonical, extra_head=""):
 
 
 def card(d):
-    return f"""<a class="card" href="/{d['slug']}/">
+    return f"""<a class="card card-{sec_of(d)}" href="/{d['slug']}/">
   {picture(d, 'card-img')}
   <div class="card-body">
     <span class="tag">{e(d['category'])}</span>
@@ -154,6 +191,8 @@ def design_page(d, designs, i):
     {tut}
   </section>'''
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
+    sec = sec_of(d)
+    S = SECTIONS[sec]
     related = [x for x in designs if x is not d][:3]
     prev_d = designs[i - 1] if i > 0 else None
     next_d = designs[i + 1] if i + 1 < len(designs) else None
@@ -161,6 +200,11 @@ def design_page(d, designs, i):
     pn += f'<a href="/{prev_d["slug"]}/"><small>Previous</small>{e(prev_d["title"])}</a>' if prev_d else "<span></span>"
     pn += f'<a class="next" href="/{next_d["slug"]}/"><small>Next</small>{e(next_d["title"])}</a>' if next_d else "<span></span>"
     pn += "</nav>"
+
+    facts_list = d.get("facts") or [
+        ["Difficulty", d["difficulty"]], ["Time", d["time"]],
+        [d.get("drying_label", "Drying"), d["drying"]], ["Cost", d["cost"]]]
+    facts = "".join(f"<li><small>{e(k)}</small>{e(v)}</li>" for k, v in facts_list)
 
     schema = {
         "@context": "https://schema.org", "@type": "HowTo", "name": d["title"],
@@ -172,18 +216,13 @@ def design_page(d, designs, i):
     head = f'<script type="application/ld+json">{json.dumps(schema)}</script>'
 
     body = f"""<article class="wrap post">
-  <nav class="crumbs"><a href="/">Home</a> / <span>{e(d['category'])}</span></nav>
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/{sec}/">{S['name']}</a> / <span>{e(d['category'])}</span></nav>
   <h1>{e(d['title'])}</h1>
   <p class="date">{fmt_date(d['date'])}</p>
   {picture(d)}
   <div class="intro">{"".join(f"<p>{e(p)}</p>" for p in d['intro'])}</div>
 
-  <ul class="facts">
-    <li><small>Difficulty</small>{e(d['difficulty'])}</li>
-    <li><small>Time</small>{e(d['time'])}</li>
-    <li><small>{e(d.get('drying_label', 'Drying'))}</small>{e(d['drying'])}</li>
-    <li><small>Cost</small>{e(d['cost'])}</li>
-  </ul>
+  <ul class="facts">{facts}</ul>
 
   {jump}
 
@@ -208,12 +247,12 @@ def design_page(d, designs, i):
   {ad_slot('bottom')}
 
   <section class="related">
-    <h3>More Clay Ideas You'll Love</h3>
+    <h3>More {S['name']} Ideas You'll Love</h3>
     <div class="grid small">{"".join(card(x) for x in related)}</div>
   </section>
   {pn}
 </article>"""
-    return page(f"{d['title']} | {SITE['name']}", d["summary"], body, f"/{d['slug']}/", head)
+    return page(f"{d['title']} | {SITE['name']}", d["summary"], body, f"/{d['slug']}/", head, sec)
 
 
 def simple_page(slug, title, description, inner):
@@ -233,42 +272,78 @@ def main():
     designs = json.loads((ROOT / "src" / "designs.json").read_text(encoding="utf-8"))
     designs.sort(key=lambda d: d["date"], reverse=True)
 
-    cats = sorted({d["category"] for d in designs})
-    chips = '<button class="chip active" data-cat="all">All</button>' + "".join(
-        f'<button class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
-    cards = "".join(card(d).replace('<a class="card"', f'<a class="card" data-cat="{e(d["category"])}"', 1)
-                    for d in designs)
-    home = f"""<section class="hero">
+    def grid_with_chips(items):
+        cats = sorted({d["category"] for d in items})
+        chips = ""
+        if len(cats) > 1:
+            chips = '<div class="chips"><button class="chip active" data-cat="all">All</button>' + "".join(
+                f'<button class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats) + "</div>"
+        cards = "".join(card(d).replace('<a class="card', f'<a data-cat="{e(d["category"])}" class="card', 1)
+                        for d in items)
+        return (chips or '<div class="chips-gap"></div>') + f'<div class="grid">{cards}</div>'
+
+    chip_js = """<script>
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+  var c=b.dataset.cat;document.querySelectorAll('.grid .card').forEach(function(k){k.style.display=(c==='all'||k.dataset.cat===c)?'':'none'});
+}});
+</script>"""
+
+    by_sec = {k: [d for d in designs if sec_of(d) == k] for k in SECTIONS}
+
+    # section hubs: /clay/, /sashiko/
+    for key, S in SECTIONS.items():
+        items = by_sec[key]
+        inner = grid_with_chips(items) if items else f'<p class="empty">{e(S["empty"])}</p>'
+        hub = f"""<section class="hero hero-{key}">
   <div class="wrap">
-    <h1>Cozy air-dry clay ideas<br>you can make at home</h1>
-    <p>Pick a design you love, see what you need, and follow an easy step-by-step tutorial. No kiln, no special tools.</p>
+    <span class="eyebrow">{e(S['name'])}</span>
+    <h1>{S['h1']}</h1>
+    <p>{e(S['lead'])}</p>
   </div>
 </section>
 <section class="wrap">
-  <div class="chips">{chips}</div>
-  <div class="grid">{cards}</div>
+  {inner}
   {ad_slot('home')}
 </section>
-<script>
-document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
-  document.querySelectorAll('.chip').forEach(function(x){{x.classList.remove('active')}});b.classList.add('active');
-  var c=b.dataset.cat;document.querySelectorAll('.grid .card').forEach(function(k){{k.style.display=(c==='all'||k.dataset.cat===c)?'':'none'}});
-}}}});
-</script>"""
-    write("index.html", page(f"{SITE['name']} | {SITE['tagline']}",
-                             "Air-dry clay design ideas with materials lists, tips, and easy tutorials.", home, "/"))
+{chip_js if items else ''}"""
+        write(f"{key}/index.html", page(f"{S['title']} | {SITE['name']}", S["description"], hub, f"/{key}/", section=key))
 
-    for i, d in enumerate(designs):
-        write(f"{d['slug']}/index.html", design_page(d, designs, i))
+    # home: section tiles + latest designs
+    tiles = "".join(f"""<a class="sec-tile tile-{key}" href="/{key}/">
+      <span class="tile-name">{e(S['name'])}</span>
+      <span class="tile-blurb">{e(S['blurb'])}</span>
+      <span class="tile-count">{f"{len(by_sec[key])} design{'s' if len(by_sec[key]) != 1 else ''}" if by_sec[key] else "Coming soon"} &rarr;</span>
+    </a>""" for key, S in SECTIONS.items())
+    latest = "".join(card(d) for d in designs[:9])
+    home = f"""<section class="hero hero-site">
+  <div class="wrap">
+    <h1>Cozy handmade craft ideas<br>you can make at home</h1>
+    <p>Pick a craft, choose a design you love, see what you need, and follow an easy step-by-step tutorial.</p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="sec-tiles">{tiles}</div>
+  <h2 class="section-title">Latest designs</h2>
+  <div class="grid">{latest}</div>
+  {ad_slot('home')}
+</section>"""
+    write("index.html", page(f"{SITE['name']} | {SITE['tagline']}",
+                             "Cozy handmade craft ideas: clay and sashiko designs with materials lists, tips, and easy tutorials.",
+                             home, "/"))
+
+    for d in designs:
+        sec_items = by_sec[sec_of(d)]
+        write(f"{d['slug']}/index.html", design_page(d, sec_items, sec_items.index(d)))
 
     nf = ('<section class="wrap post prose" style="text-align:center"><h1>Page not found</h1>'
-          '<p>Sorry, this page does not exist or was moved.</p><p><a class="btn" href="/">See all designs</a></p></section>')
+          '<p>Sorry, this page does not exist or was moved.</p><p><a class="btn" href="/clay/">Clay designs</a> <a class="btn btn-sashiko" href="/sashiko/">Sashiko designs</a></p></section>')
     write("404.html", page(f"Page not found | {SITE['name']}", "Page not found.", nf, "/404.html"))
 
     for slug, (title, desc, inner) in PAGES.items():
         write(f"{slug}/index.html", simple_page(slug, title, desc, inner))
 
-    urls = ["/"] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
+    urls = ["/"] + [f"/{k}/" for k in SECTIONS] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sitemap)
@@ -282,8 +357,8 @@ document.querySelectorAll('.chip').forEach(function(b){{b.onclick=function(){{
 
 PAGES = {
     "about": ("About HyggeMakers", "Who we are and what HyggeMakers is about.", f"""
-<p>Hi, and welcome to {SITE['name']}! This is a small, cozy corner of the internet for anyone who loves making things by hand. We started with air-dry and polymer clay, and more crafts are on the way.</p>
-<p>Every design on this site is picked because it is beginner friendly, affordable, and made with materials you can find at any craft store. For each design you will find a clear description, a full list of what you need, the details that matter most (like drying times and how to avoid cracks), and a link to a step-by-step tutorial.</p>
+<p>Hi, and welcome to {SITE['name']}! This is a small, cozy corner of the internet for anyone who loves making things by hand. We started with air-dry and polymer clay, and now share Japanese sashiko stitching too.</p>
+<p>Every design on this site is picked because it is beginner friendly, affordable, and made with materials you can find at any craft store. For each design you will find a clear description, a full list of what you need, the details that matter most (like drying times for clay or thread and fabric tips for sashiko), and a link to a step-by-step tutorial.</p>
 <p>You can find new ideas every week on our <a href="{SITE['pinterest']}" target="_blank" rel="noopener">Pinterest page</a>.</p>
 <p>Have a question or an idea for a design? <a href="/contact/">Get in touch</a>.</p>"""),
     "contact": ("Contact", "Get in touch with HyggeMakers.", f"""
