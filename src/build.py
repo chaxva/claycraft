@@ -18,7 +18,7 @@ SITE = {
     "tagline": "Cozy handmade craft ideas and easy tutorials",
     "url": "https://hyggemakers.com",
     "base": "",                               # path prefix ("" on the custom domain)
-    "pinterest": "https://www.pinterest.com/hyggemakers/",
+    "pinterest": "https://www.pinterest.com/hyggemakers_claycraft/",
     "contact_email": "g2collective2001@gmail.com",
     "adsense_client": "",                     # TODO: e.g. "ca-pub-1234567890123456" after AdSense approval
     "year": date.today().year,
@@ -30,7 +30,7 @@ SITE = {
 SECTIONS = {
     "clay": {
         "name": "Clay",
-        "pinterest": "https://www.pinterest.com/hyggemakers/",
+        "pinterest": "https://www.pinterest.com/hyggemakers_claycraft/",
         "title": "Clay Ideas",
         "h1": "Cozy clay ideas<br>you can make at home",
         "lead": "Air-dry and polymer clay designs. Pick one you love, see what you need, and follow an easy step-by-step tutorial.",
@@ -40,7 +40,7 @@ SECTIONS = {
     },
     "sashiko": {
         "name": "Sashiko",
-        "pinterest": "https://www.pinterest.com/sashikospace/",
+        "pinterest": "https://www.pinterest.com/hyggemakers_sashiko/",
         "title": "Sashiko Ideas",
         "h1": "Calm sashiko stitching<br>for beginners",
         "lead": "Japanese sashiko patterns and visible mending ideas. Pick a design, see what you need, and follow an easy step-by-step tutorial.",
