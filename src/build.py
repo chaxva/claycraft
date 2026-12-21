@@ -176,7 +176,8 @@ def design_page(d, designs, i):
         tut = '<p class="muted">Tutorial link coming soon.</p>'
     ideas = d.get("ideas", [])
     if ideas:
-        jump = f'<a class="jump" href="#ideas">Jump to the {len(ideas)} ideas &darr;</a>'
+        word = d.get("ideas_word", "ideas")
+        jump = f'<a class="jump" href="#ideas">Jump to the {len(ideas)} {e(word)} &darr;</a>'
         blocks = []
         for n, it in enumerate(ideas, 1):
             blocks.append(f'''<section class="idea" id="idea-{n}">
@@ -187,7 +188,7 @@ def design_page(d, designs, i):
   </section>''')
             if n % 3 == 0 and n < len(ideas):
                 blocks.append(ad_slot(f"idea{n}"))
-        ideas_html = f'<section id="ideas"><h2>The {len(ideas)} Ideas, Step by Step</h2>{"".join(blocks)}</section>'
+        ideas_html = f'<section id="ideas"><h2>{e(d.get("ideas_title", f"The {len(ideas)} Ideas, Step by Step"))}</h2>{"".join(blocks)}</section>'
         tut_html = ""
     elif not d.get("tutorial_url") and d.get("guide"):
         jump = ""
@@ -201,6 +202,12 @@ def design_page(d, designs, i):
     <p>Follow the full tutorial for every step, with close-ups of every step.</p>
     {tut}
   </section>'''
+    dl = d.get("download")
+    if dl:
+        dl_html = (f'<div class="download"><a class="btn" href="{e(dl["url"])}" download>{e(dl["label"])} &darr;</a>'
+                   f'<p class="muted">{e(dl.get("note", ""))}</p></div>')
+        jump = dl_html + jump
+        ideas_html += dl_html
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in d.get("faq", []))
     sec = sec_of(d)
     S = SECTIONS[sec]
