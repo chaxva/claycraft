@@ -189,6 +189,10 @@ def design_page(d, designs, i):
                 blocks.append(ad_slot(f"idea{n}"))
         ideas_html = f'<section id="ideas"><h2>The {len(ideas)} Ideas, Step by Step</h2>{"".join(blocks)}</section>'
         tut_html = ""
+    elif not d.get("tutorial_url") and d.get("guide"):
+        jump = ""
+        ideas_html = ""
+        tut_html = ""
     else:
         jump = '<a class="jump" href="#tutorial">Jump to tutorial &darr;</a>'
         ideas_html = ""
@@ -228,7 +232,7 @@ def design_page(d, designs, i):
         "@context": "https://schema.org", "@type": "HowTo", "name": d["title"],
         "description": d["summary"], "totalTime": None,
         "supply": [{"@type": "HowToSupply", "name": m} for m in d["materials"]],
-        "step": [{"@type": "HowToStep", "text": s} for s in d["steps"]],
+        "step": [{"@type": "HowToStep", "text": x} for x in d["steps"]],
     }
     schema.pop("totalTime")
     head = f'<script type="application/ld+json">{json.dumps(schema)}</script>'
@@ -251,12 +255,12 @@ def design_page(d, designs, i):
 
   {sizes_html}
 
-  <h2>Important Details</h2>
+  <h2>{e(d.get("details_title", "Important Details"))}</h2>
   <ul class="notes">{li(d['details'])}</ul>
 
   {ad_slot('middle')}
 
-  <h2>How It's Made (Quick Overview)</h2>
+  <h2>{e(d.get("steps_title", "How It's Made (Quick Overview)"))}</h2>
   <ol class="steps">{li(d['steps'])}</ol>
 
   {ideas_html}
