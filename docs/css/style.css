@@ -185,3 +185,5 @@ table.sizes { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-si
 table.sizes th, table.sizes td { text-align: left; padding: 9px 10px; border-bottom: 1px dashed var(--line); }
 table.sizes th { color: var(--sage); font-weight: 800; border-bottom: 2px solid var(--line); }
 table.sizes td:first-child { font-weight: 700; }
+.download { text-align: center; margin: 28px 0; }
+.download .muted { margin-top: 10px; font-size: .9rem; }
