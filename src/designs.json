@@ -2466,5 +2466,119 @@
     "Turn them into coasters, mug rugs, small pouches, patches for jeans or a cover for a notebook."
    ]
   ]
+ },
+ {
+  "slug": "sashiko-drawstring-bag",
+  "section": "sashiko",
+  "title": "Small Sashiko Drawstring Bag (Easy Juji Hanazashi Pouch)",
+  "category": "Sashiko Projects",
+  "date": "2026-12-23",
+  "image": "sashiko-drawstring-bag.jpg",
+  "image_full": true,
+  "image_alt": "Small indigo drawstring bag with a red cord, one panel stitched with a white juji hanazashi sashiko pattern, next to skeins of navy and cream thread and small scissors",
+  "summary": "Make a small sashiko drawstring bag from four trapezoid pieces. One panel is stitched with the juji hanazashi cross flower pattern, and a red cord closes the top. A perfect little pouch for your sewing kit, threads or small gifts.",
+  "difficulty": "Beginner to intermediate",
+  "time": "4 to 6 hours",
+  "drying": "",
+  "cost": "Under $15",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner to intermediate"
+   ],
+   [
+    "Time",
+    "4 to 6 hours"
+   ],
+   [
+    "Pieces",
+    "4 trapezoids"
+   ],
+   [
+    "Cost",
+    "Under $15"
+   ]
+  ],
+  "intro": [
+   "This little drawstring bag is a lovely next step after your first sashiko sampler. The outer bag is made of four trapezoid pieces sewn together, so it folds into a soft, pointed shape that stands on its own. One piece is stitched with juji hanazashi, the classic cross flower pattern, and the rest stays plain indigo so the stitching really shows.",
+   "The video tutorial by The Green Wrapper on YouTube shows how to draw the pattern piece, stitch the sashiko panel and sew the bag together, with close-ups of every step. The photo here is an illustration of the finished bag."
+  ],
+  "materials": [
+   "Indigo cotton or linen for the outer bag (about 30 x 50 cm / 12 x 20 in)",
+   "Lining fabric in a contrasting color, such as red or rust",
+   "Sashiko thread in white or cream",
+   "A long sashiko needle and a regular sewing needle (or a sewing machine)",
+   "About 1 m (40 in) of cord for the drawstring, for example red cotton cord",
+   "Paper for the pattern piece, a ruler and a fabric marker",
+   "Pins, matching sewing thread and scissors"
+  ],
+  "sizes": {
+   "title": "Pattern Piece Sizes",
+   "head": [
+    "Side",
+    "Length",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Shortest side",
+     "7 cm (2 3/4 in)",
+     "Base of the pattern"
+    ],
+    [
+     "First side, at a right angle",
+     "14 cm (5 1/2 in)",
+     "Twice the shortest side"
+    ],
+    [
+     "Second side, at a right angle",
+     "21 cm (8 1/4 in)",
+     "Three times the shortest side"
+    ],
+    [
+     "Diagonal",
+     "Connect the two ends",
+     "Closes the trapezoid"
+    ],
+    [
+     "Seam allowance",
+     "1 cm (3/8 in)",
+     "Add all around"
+    ]
+   ],
+   "note": "Cut four outer pieces and four lining pieces from this pattern."
+  },
+  "details": [
+   "Draw the pattern piece on paper first: draw the 7 cm side, add the 14 cm and 21 cm sides at right angles from each end, then join their ends with a diagonal line. Add a 1 cm seam allowance all around.",
+   "Stitch the sashiko on the fabric before you cut it out, so the pattern runs right to the edges. Mark only the area of one piece and leave room for the seam allowance.",
+   "The panel uses juji hanazashi, the cross flower pattern. If you have not stitched it yet, try our Juji Hanazashi pattern page first. It uses the same grid and order.",
+   "Leave a tiny gap where stitches cross so the crosses stay crisp, and do not pull the thread tight or the panel will pucker.",
+   "Press the stitched panel from the back before sewing the bag together.",
+   "The maker says she assembled the bag in a different order this time and that it works either way, so do not worry if your steps are in a slightly different order."
+  ],
+  "steps": [
+   "Make the trapezoid pattern piece from paper (sizes in the table above).",
+   "Mark a grid on one piece of indigo fabric and stitch the juji hanazashi pattern.",
+   "Press the stitched fabric, then cut four outer pieces and four lining pieces with the pattern.",
+   "Sew the four outer pieces together into the bag shape. Do the same with the lining.",
+   "Put the lining inside the outer bag, sew around the top and make a channel for the cord.",
+   "Thread the cord through the channel, knot the ends and pull it closed."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=Dak3TamwHlk",
+  "tutorial_label": "Watch the drawstring bag tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "Do I need a sewing machine?",
+    "No. You can sew the seams by hand with a small backstitch. A machine just makes it quicker."
+   ],
+   [
+    "Can I use a different sashiko pattern?",
+    "Yes. Any small all-over pattern works, for example shippo tsunagi or simple crosses."
+   ],
+   [
+    "What can I keep in the bag?",
+    "Sewing tools and threads, jewelry, small gifts or snacks. It also makes a sweet gift bag on its own."
+   ]
+  ]
  }
 ]
