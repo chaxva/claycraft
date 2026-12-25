@@ -1,5 +1,117 @@
 [
  {
+  "slug": "sashiko-denim-jacket-refashion",
+  "section": "sashiko",
+  "title": "Denim Jacket Refashion with Sashiko (Shippo Tsunagi Thrift Flip)",
+  "category": "Sashiko Projects",
+  "date": "2026-12-25",
+  "image": "sashiko-denim-jacket-refashion.jpg",
+  "image_full": true,
+  "image_alt": "Back yoke of a blue denim jacket stitched with a two-color sashiko shippo tsunagi pattern of overlapping circles in mustard and white thread, with a ball of indigo thread and a needle above",
+  "summary": "Give a thrifted denim jacket a new life with a two-color sashiko shippo tsunagi pattern across the back shoulders. Plan the circle size for an odd-shaped area, draw the pattern on a water-soluble stabilizer and stitch it in mustard and white.",
+  "difficulty": "Intermediate",
+  "time": "1 to 2 days",
+  "drying": "",
+  "cost": "Under $15 plus the jacket",
+  "facts": [
+   [
+    "Difficulty",
+    "Intermediate"
+   ],
+   [
+    "Time",
+    "1 to 2 days"
+   ],
+   [
+    "Pattern",
+    "Shippo tsunagi, 3 cm circles"
+   ],
+   [
+    "Cost",
+    "Under $15 plus the jacket"
+   ]
+  ],
+  "intro": [
+   "A thrifted denim jacket is the perfect canvas for sashiko. Here the back shoulder area is covered with shippo tsunagi, the classic pattern of overlapping circles, stitched in two colors so the diagonal chains alternate between mustard and white.",
+   "Shippo tsunagi is a good choice for an unlined jacket because it can be stitched without long loose threads on the back that could catch on things. The video tutorial by The Green Wrapper on YouTube follows the whole project from planning to the final reveal. The photo here is an illustration of the finished jacket."
+  ],
+  "materials": [
+   "A denim jacket (thrifted is perfect)",
+   "Sashiko thread in two colors, for example mustard and white",
+   "A sashiko needle and a thimble (a palm thimble helps on thick denim)",
+   "Water-soluble stabilizer, such as a sticky wash-away type",
+   "A circle template or compass, a ruler and an erasable fabric pen",
+   "Scissors"
+  ],
+  "sizes": {
+   "title": "Pattern Sizes",
+   "head": [
+    "Part",
+    "Size",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Circle diameter",
+     "3 cm (1 1/4 in)",
+     "Chosen so 3 circles fit across the narrowest 9 cm part"
+    ],
+    [
+     "Grid squares",
+     "1.5 cm (5/8 in)",
+     "Always the same as the circle radius"
+    ],
+    [
+     "Example for a larger area",
+     "5 cm circles on a 2.5 cm grid",
+     "Use bigger circles on flat, wide areas"
+    ],
+    [
+     "Stabilizer",
+     "A little larger than the stitch area",
+     "Trim to shape before sticking it on"
+    ]
+   ],
+   "note": "Measure the narrowest part of your stitch area first, then pick a circle size that fits at least three rows."
+  },
+  "details": [
+   "Measure the area first. The narrowest part decides the circle size, so the pattern still fits a few full rows there.",
+   "Mark the center line of the jacket back so the pattern stays symmetrical and balanced.",
+   "Drawing a grid directly on a jacket is hard because the shoulders and sleeves will not lie flat. Drawing the pattern on water-soluble stabilizer first is much easier and lets you change your mind.",
+   "Draw the pattern a bit larger than needed, then trim the stabilizer to the shape of the area. Use offcuts to fill any small gaps.",
+   "For two colors, the colors alternate on each diagonal chain. Trace the lines for one color with a marker before you start, so you do not stitch a line in the wrong color.",
+   "On a single layer that gets stretched a lot, small knots are safer. Keep them near the seams so they are less visible.",
+   "Do not stitch over the points where lines cross; pass the needle under the crossing instead.",
+   "If you have a long thread left at the end of a chain, keep stitching along another line instead of finishing. This means fewer knots on the back.",
+   "Stabilizer on thick denim makes stitching slower and harder, so focus on even stitches and protect your hand with a thimble.",
+   "When all stitches are done, rinse the stabilizer away under the tap."
+  ],
+  "steps": [
+   "Choose the pattern and colors; shippo tsunagi in two colors works well on an unlined jacket (from 1:33 in the video).",
+   "Measure the stitch area and pick the circle size, then mark the center line (3:21).",
+   "Draw a 1.5 cm grid and the 3 cm circles on water-soluble stabilizer, trim it to the area and stick it on the jacket (5:14).",
+   "Trace the lines for the first color, then stitch all of them along the wavy diagonal chains (9:06).",
+   "Stitch the remaining lines in the second color (14:26).",
+   "Rinse away the stabilizer and enjoy the reveal (15:27)."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=YLebp6Ideao",
+  "tutorial_label": "Watch the denim jacket sashiko tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "Why shippo tsunagi for a jacket?",
+    "It can be stitched without long loose threads on the back, which matters on an unlined jacket where threads could catch."
+   ],
+   [
+    "Do I have to use a stabilizer?",
+    "No, but it makes drawing an accurate pattern on a curved area much easier. On thick denim it does make stitching harder, so some stitchers draw directly on lighter fabric instead."
+   ],
+   [
+    "Can I stitch it in one color?",
+    "Yes. If you stitch a line in the wrong color, you can simply finish the whole pattern in one color and it still looks great."
+   ]
+  ]
+ },
+ {
   "slug": "sashiko-boro-mug-rug",
   "section": "sashiko",
   "title": "Sashiko Boro Mug Rug Made with Fabric Scraps",
