@@ -1,5 +1,125 @@
 [
  {
+  "slug": "sashiko-kakinohana-pattern",
+  "section": "sashiko",
+  "title": "Kaki no Hana: A Simple Sashiko Pattern for Beginners (Persimmon Flowers)",
+  "category": "Sashiko Patterns",
+  "date": "2026-12-26",
+  "image": "sashiko-kakinohana-pattern.jpg",
+  "image_full": true,
+  "image_alt": "Square indigo cloth stitched with white sashiko in a kaki no hana style hitomezashi pattern of stepped diamonds and small crosses, with skeins of navy and cream thread and gold scissors",
+  "summary": "Kaki no hana, the persimmon flower, is a hitomezashi sashiko pattern made only of straight rows of running stitch on a grid. Learn the simple rule behind it, stitch a variation on a cleaning cloth, and see how the back forms a pattern too.",
+  "difficulty": "Beginner",
+  "time": "3 to 5 hours",
+  "drying": "",
+  "cost": "Under $10",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "3 to 5 hours"
+   ],
+   [
+    "Grid",
+    "5 mm or 1/4 in"
+   ],
+   [
+    "Cost",
+    "Under $10"
+   ]
+  ],
+  "intro": [
+   "Kaki no hana means persimmon flowers, and the little flower-like motif is easy to spot once the stitching is done. It is a hitomezashi pattern, which means it is built only from straight horizontal and vertical rows of running stitch on a marked grid. There are no curves to draw.",
+   "The rule is simple: each row alternates its stitch positions with the row before, and every few rows you repeat a row instead of alternating. Change how often you repeat, and a new pattern appears. The video tutorial by The Green Wrapper on YouTube explains the idea and stitches a variation on an old kitchen cloth. The photo here is an illustration of a finished piece."
+  ],
+  "materials": [
+   "A sturdy cotton cloth, for example an old kitchen towel (the one in the video is 42 x 63 cm, cut in half and sewn into a double layer)",
+   "Sashiko thread (two strands for a cloth that will be used for cleaning)",
+   "A sashiko needle and a thimble",
+   "A ruler and an erasable fabric marker (a white one shows best on dark fabric)",
+   "Paper and pencil to sketch the pattern first",
+   "Scissors"
+  ],
+  "sizes": {
+   "title": "Pattern Rules",
+   "head": [
+    "Part",
+    "Rule",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Grid",
+     "5 mm, or 1/4 in for thick fabric",
+     "A larger grid makes a larger pattern"
+    ],
+    [
+     "Stitch",
+     "Every other grid square",
+     "One stitch, one gap"
+    ],
+    [
+     "Rows",
+     "Alternate with the row before",
+     "Shift the stitches by one square"
+    ],
+    [
+     "Kaki no hana, horizontal",
+     "Repeat a row every 5 rows",
+     "Same positions as the row before"
+    ],
+    [
+     "Kaki no hana, vertical",
+     "Repeat a row every 6 rows",
+     "Then turn the fabric 90 degrees"
+    ],
+    [
+     "Variation in the video",
+     "Repeat every 6 rows both ways",
+     "Same center motif, new motifs around it"
+    ]
+   ],
+   "note": "Sketch your sequence on graph paper first and keep it next to you as a guide."
+  },
+  "details": [
+   "Plain alternating rows only make a staircase pattern. The flowers appear because some rows repeat the stitch positions of the row before.",
+   "The horizontal and vertical sequences do not have to match. Try different repeats and you will discover new patterns.",
+   "Draw the pattern on paper before you start; it is much easier to follow than counting on the fabric.",
+   "Thick fabric makes fine stitches hard, so use a larger grid, such as 1/4 in instead of 5 mm.",
+   "Make the cloth double-layered so you can hide the knots between the layers.",
+   "Stitch all the horizontal rows first, then turn the fabric 90 degrees and stitch the vertical rows with the same method.",
+   "For a neat pattern on the back, add one extra stitch on the back when a row does not start or end on the first or last square.",
+   "Leave a little slack at the end of each row so the fabric does not pucker."
+  ],
+  "steps": [
+   "Understand the pattern: rows alternate, and every few rows one row repeats (from 1:22 in the video).",
+   "Prepare the cloth: cut it, fold it right sides together, sew the edges, turn it and draw a grid (4:13).",
+   "Thread two strands, knot the end and hide the knot between the layers (7:39).",
+   "Stitch the horizontal rows, alternating positions and repeating the seventh row (8:20).",
+   "Turn the fabric 90 degrees and stitch the vertical rows in the same sequence (12:52).",
+   "Admire the front and the matching pattern on the back (16:51)."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=7TkciyGMHoo",
+  "tutorial_label": "Watch the kaki no hana tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "What does kaki no hana mean?",
+    "It means persimmon flowers in Japanese. The pattern forms small flower-like motifs."
+   ],
+   [
+    "Is it good for beginners?",
+    "Yes. It uses only straight rows of running stitch on a grid, so you just follow a simple counting rule."
+   ],
+   [
+    "Why does the back look patterned too?",
+    "Because the stitches and gaps alternate in a regular rhythm, the thread on the back forms its own matching design."
+   ]
+  ]
+ },
+ {
   "slug": "air-dry-clay-checkered-trinket-trays",
   "title": "Checkered Clay Trinket Trays (Easy Air-Dry Clay Heart & Round Dish)",
   "category": "Trinket Dishes",
