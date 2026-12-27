@@ -1,5 +1,83 @@
 [
  {
+  "slug": "visible-mending-worn-out-cuffs",
+  "section": "sashiko",
+  "title": "Visible Mending: How to Repair Worn-Out Ribbed Cuffs by Hand",
+  "category": "Visible Mending",
+  "date": "2026-12-27",
+  "image": "visible-mending-worn-out-cuffs.jpg",
+  "image_full": true,
+  "image_alt": "Before and after of worn-out navy ribbed hoodie cuffs: a frayed cuff with holes, then one cuff finished with red blanket stitch and the other covered with green, teal and orange darning",
+  "summary": "Frayed hoodie or sweater cuffs do not have to mean the end of a favorite top. Try three easy hand-stitched fixes in bold colors: blanket stitch along the edge, woven darning over the holes, and whipstitch over a worn patch, plus a trick to tidy a stretched cuff.",
+  "difficulty": "Beginner",
+  "time": "1 to 2 hours",
+  "drying": "",
+  "cost": "Under $5",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "1 to 2 hours"
+   ],
+   [
+    "Methods",
+    "Blanket stitch, darning, whipstitch"
+   ],
+   [
+    "Cost",
+    "Under $5"
+   ]
+  ],
+  "intro": [
+   "Ribbed cuffs on hoodies and sweaters often wear through first, especially on the palm side if you work at a desk. Instead of replacing the ribbing, you can mend it by hand and make the repair part of the look with bright thread.",
+   "The video tutorial by The Green Wrapper on YouTube tries three different methods on one old hoodie and shares honestly what worked best. The photo here is an illustration of the before and after."
+  ],
+  "materials": [
+   "The garment with worn cuffs",
+   "Sashiko thread or embroidery thread in bold colors (embroidery thread is a little easier on knits)",
+   "A sashiko or darning needle",
+   "A small jar or darning mushroom to hold the cuff while darning",
+   "Scissors"
+  ],
+  "details": [
+   "Test your needle on the knit fabric first. Knits can be tricky to stitch, so make sure the needle passes through easily.",
+   "Start by bringing the needle out through an existing hole so the knot stays hidden inside the cuff.",
+   "Blanket stitch is the quickest fix: it closes a frayed edge and slightly uneven stitches only add charm. Anchor the first stitch so it does not shift.",
+   "Woven darning looks lovely but is harder on a cuff. The ribbing stretches and it is hard to keep the cuff on a base, so use a small jar and keep your tension loose.",
+   "For darning, lay the first threads along the rib lines, then weave a second color across them, picking up only a little fabric at each side.",
+   "Whipstitch over a large worn area covers it quickly and turns into a cheerful band, almost like satin stitch.",
+   "If the cuff has stretched, fold the loose part to the inside and close it with a ladder stitch on the side, where it hardly shows.",
+   "Mend before the hole gets bigger; small worn spots are much easier to fix."
+  ],
+  "steps": [
+   "Look at the damage and choose bold threads for a visible mend (from 1:54 in the video).",
+   "Blanket stitch along the frayed edge of the first cuff, hiding the knots inside (1:54).",
+   "Woven darning: stretch the cuff over a small jar, lay threads along the ribs, then weave a second color across (6:05).",
+   "Whipstitch over the remaining worn area to cover it with color (13:00).",
+   "Fix a stretched cuff by folding the extra fabric inside and closing it with a ladder stitch (15:12).",
+   "Try it on and see the result (17:36)."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=rHZpAwaPMpA",
+  "tutorial_label": "Watch the cuff mending tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "Which method is easiest?",
+    "Blanket stitch is the quickest and simplest. It closes the frayed edge in one pass."
+   ],
+   [
+    "Can I use sashiko thread on knits?",
+    "Yes, it works, but embroidery thread is a little softer and can be easier for whipstitch on knit fabric."
+   ],
+   [
+    "My cuff stretched while mending. What can I do?",
+    "Fold the stretched part to the inside and sew it down with a ladder stitch on the side of the cuff."
+   ]
+  ]
+ },
+ {
   "slug": "polymer-clay-valentines-earrings",
   "title": "DIY Valentine's Polymer Clay Earrings (Strawberries, Love Letters, XO & Heart Boxes)",
   "category": "Keychains & Charms",
