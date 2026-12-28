@@ -1,0 +1,184 @@
+<section class="maker-hero hero-sashiko">
+  <div class="wrap">
+    <span class="eyebrow">Free tool</span>
+    <h1>{{NAME}}</h1>
+    <p>Free sashiko pattern maker and calculator. Pick or draw a pattern, fit it to your fabric, see how much thread you need, and print it full size.</p>
+  </div>
+</section>
+<section class="wrap maker" id="maker" data-name="{{NAME}}">
+  <noscript><p class="empty">The pattern maker needs JavaScript. The guide below works without it.</p></noscript>
+
+  <div class="mk-stage">
+    <div class="mk-preview">
+      <div class="mk-bar">
+        <div class="mk-seg" role="group" aria-label="Preview size">
+          <button type="button" data-view="fit" class="on" aria-pressed="true">Whole piece</button>
+          <button type="button" data-view="close" aria-pressed="false">Close-up</button>
+        </div>
+        <span id="mk-name"></span>
+      </div>
+      <canvas id="mk-canvas" role="img" aria-label="Pattern preview"></canvas>
+      <p id="mk-msg" class="mk-msg" role="status"></p>
+    </div>
+    <ul class="mk-results" aria-live="polite">
+      <li class="big"><small>Thread you need</small><b id="r-thread"></b><span id="r-skein"></span></li>
+      <li><small>Cut fabric</small><b id="r-cut"></b><span id="r-cut2"></span></li>
+      <li><small>Stitched area</small><b id="r-area"></b><span id="r-rep"></span></li>
+      <li><small>Stitches</small><b id="r-st"></b><span id="r-spi"></span></li>
+    </ul>
+  </div>
+
+  <div class="mk-controls">
+    <fieldset>
+      <legend><span class="num">1</span>Choose a pattern</legend>
+      <div class="mk-seg wide" role="group" aria-label="Pattern type">
+        <button type="button" data-mode="lib">Traditional</button>
+        <button type="button" data-mode="hito">Hitomezashi</button>
+        <button type="button" data-mode="draw">Draw your own</button>
+      </div>
+
+      <div data-panel="lib">
+        <div class="mk-chips" id="mk-cats" role="group" aria-label="Filter patterns"></div>
+        <div class="mk-lib" id="mk-lib"></div>
+      </div>
+
+      <div data-panel="hito">
+        <p class="mk-help">Every row is a plain running stitch. <b>1</b> starts with a stitch, <b>0</b> starts with a gap. Or type a <b>name or word</b>: vowels become 1 and consonants 0.</p>
+        <label class="mk-field">Vertical lines<input id="f-vc" data-text="vc" maxlength="40" autocomplete="off" spellcheck="false"><span class="mk-code" id="mk-vc"></span></label>
+        <label class="mk-field">Horizontal lines<input id="f-hc" data-text="hc" maxlength="40" autocomplete="off" spellcheck="false"><span class="mk-code" id="mk-hc"></span></label>
+        <div class="mk-row"><button type="button" class="mk-btn" id="mk-random">Surprise me</button></div>
+        <div class="mk-chips" id="mk-hito" role="group" aria-label="Ready-made codes"></div>
+        <p class="mk-help">Tip: click the dots along the top and left edge of the preview to flip a row.</p>
+      </div>
+
+      <div data-panel="draw">
+        <p class="mk-help">Drag between grid points to draw one repeat. Tap a line to select it.</p>
+        <svg id="mk-pad" class="mk-pad" role="application" aria-label="Drawing grid for one pattern repeat"></svg>
+        <div class="mk-row">
+          <button type="button" class="mk-btn" data-act="undo">Undo</button>
+          <button type="button" class="mk-btn" data-act="redo">Redo</button>
+          <button type="button" class="mk-btn" data-act="bend">Bend line</button>
+          <button type="button" class="mk-btn" data-act="del">Delete line</button>
+          <button type="button" class="mk-btn" data-act="rot">Rotate</button>
+          <button type="button" class="mk-btn" data-act="clear">Clear</button>
+        </div>
+        <div class="mk-two">
+          <label class="mk-field">Symmetry<select id="mk-sym"><option value="none">None</option><option value="lr">Mirror left and right</option><option value="four">Mirror all four sides</option><option value="rot">Spin 4 times</option></select></label>
+          <label class="mk-field">Rows<select data-sel="off"><option value="0">Straight</option><option value="1">Brick (every other row shifted)</option></select></label>
+          <label class="mk-field">Grid<select data-sel="n"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+          <label class="mk-field">Start from<select id="mk-start"><option value="">Choose&hellip;</option><option value="flower">Flower</option><option value="star">Star</option><option value="wave">Waves</option></select></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">2</span>Set your size</legend>
+      <div class="mk-seg" role="group" aria-label="Units">
+        <button type="button" data-unit="in">Inches</button>
+        <button type="button" data-unit="cm">Centimeters</button>
+      </div>
+      <div class="mk-chips" id="mk-sizes" role="group" aria-label="Common sizes"></div>
+      <div class="mk-two">
+        <label class="mk-field">Finished width<input type="number" data-mm="w" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Finished height<input type="number" data-mm="h" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Plain border<input type="number" data-mm="b" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Seam allowance<input type="number" data-mm="s" min="0" inputmode="decimal"></label>
+      </div>
+      <label class="mk-field" data-not="hito">Pattern repeat <output id="o-r"></output><input type="range" data-range="r" min="8" max="120"></label>
+      <label class="mk-field" data-only="hito">Grid square (one stitch) <output id="o-g"></output><input type="range" data-range="g" min="3" max="15" step="0.5"></label>
+      <label class="mk-check" data-not="hito"><input type="checkbox" data-bool="whole"> Only whole repeats, centered (no cut-off motifs)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">3</span>Stitches, thread and colors</legend>
+      <div data-not="hito">
+        <label class="mk-field">Stitch length (front) <output id="o-st"></output><input type="range" data-range="st" min="2" max="10" step="0.5"></label>
+        <label class="mk-field">Gap (back) <output id="o-gp"></output><input type="range" data-range="gp" min="1" max="6" step="0.5"></label>
+      </div>
+      <label class="mk-field">Thread thickness in the preview <output id="o-tk"></output><input type="range" data-range="tk" min="0.4" max="2" step="0.1"></label>
+      <div class="mk-two">
+        <label class="mk-field">Strands<select data-sel="str"><option value="1">Single thread</option><option value="2">Doubled thread</option></select></label>
+        <label class="mk-field">Thread per skein<select data-sel="sk"><option value="20">20 m (22 yd)</option><option value="40">40 m (44 yd)</option><option value="100">100 m (109 yd)</option></select></label>
+        <label class="mk-field">Extra for turns and tails<select data-sel="al"><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select></label>
+      </div>
+      <div class="mk-colors"><span>Fabric</span><div id="mk-cloth"></div><input type="color" data-color="c" aria-label="Custom fabric color"></div>
+      <div class="mk-colors"><span>Thread</span><div id="mk-thread"></div><input type="color" data-color="t" aria-label="Custom thread color"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">4</span>Print or save</legend>
+      <div class="mk-two">
+        <label class="mk-field">Paper<select data-sel="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+        <label class="mk-field">Lines<select id="mk-solid"><option value="">Dashed, every stitch shown</option><option value="1">Solid guide lines</option></select></label>
+      </div>
+      <label class="mk-check"><input type="checkbox" id="mk-mirror"> Mirror the print (for iron-on transfer pens)</label>
+      <label class="mk-check" data-not="lib"><input type="checkbox" id="mk-grid"> Print the grid too</label>
+      <button type="button" class="btn mk-main" id="mk-pdf">Download full-size PDF</button>
+      <p class="mk-help" id="mk-pages"></p>
+      <div class="mk-row">
+        <button type="button" class="mk-btn" id="mk-svg">SVG</button>
+        <button type="button" class="mk-btn" id="mk-png">Picture (PNG)</button>
+        <button type="button" class="mk-btn" id="mk-share">Copy link</button>
+        <button type="button" class="mk-btn" id="mk-reset">Start over</button>
+      </div>
+      <input id="mk-link" class="mk-link" readonly hidden aria-label="Link to this design">
+      <div class="mk-save"><input id="mk-title" maxlength="40" placeholder="Name this design" aria-label="Design name"><button type="button" class="mk-btn" id="mk-save">Save</button></div>
+      <ul class="mk-saved" id="mk-saved"></ul>
+      <p class="mk-help">Saved designs stay in this browser only. Copy the link to keep a backup or open it on another device.</p>
+    </fieldset>
+  </div>
+</section>
+
+<article class="wrap post maker-guide">
+  {{AD_TOP}}
+  <h2>How to use the pattern maker</h2>
+  <ol class="steps">
+    <li><b>Pick a pattern.</b> Start with a traditional one like asanoha or shippo, make a hitomezashi design from a simple code, or draw your own repeat.</li>
+    <li><b>Enter the finished size</b> of your coaster, patch, napkin or cushion. The plain border stays unstitched, and the seam allowance is added to the cutting size.</li>
+    <li><b>Adjust the repeat.</b> A bigger repeat is quicker and easier. A smaller one looks denser and needs more thread.</li>
+    <li><b>Check the thread and fabric</b> under the preview before you buy anything.</li>
+    <li><b>Print at 100%.</b> Measure the test line at the bottom of the page. If it is right, your pattern is the right size too.</li>
+  </ol>
+
+  <h2>How the thread calculator works</h2>
+  <p>In running stitch, the thread travels along the whole line, once on the front and once on the back. So the calculator measures every line in your design, then adds extra for turns, take-up and thread tails. The default extra is 20%. Choose more if you are a beginner, if you use thick fabric, or if your design has many small separate shapes.</p>
+  <p>It is an estimate, so buy one skein more for a big project. Dye lots can differ slightly. Check the label for the real length of your skein.</p>
+
+  <h2>Good starting settings</h2>
+  <div class="tablewrap"><table class="sizes">
+    <thead><tr><th>Project</th><th>Finished size</th><th>Repeat</th><th>Good first pattern</th></tr></thead>
+    <tbody>
+      <tr><td>Coaster</td><td>4 x 4 in (10 x 10 cm)</td><td>1 in (25 mm)</td><td><a href="#p=shippo&amp;w=101.6&amp;h=101.6&amp;b=6.35&amp;r=25.4">Shippo</a></td></tr>
+      <tr><td>Patch for jeans</td><td>5 x 5 in (13 x 13 cm)</td><td>1/4 in (6 mm) grid</td><td><a href="#m=hito&amp;vc=110&amp;hc=110&amp;w=127&amp;h=127&amp;b=6.35&amp;g=6.5">Persimmon flowers</a></td></tr>
+      <tr><td>Kitchen cloth</td><td>13 x 13 in (33 x 33 cm)</td><td>2 in (50 mm)</td><td><a href="#p=asanoha&amp;w=330.2&amp;h=330.2&amp;b=12.7&amp;r=50.8">Asanoha</a></td></tr>
+      <tr><td>Cushion cover</td><td>16 x 16 in (40 x 40 cm)</td><td>2 1/2 in (64 mm)</td><td><a href="#p=seigaiha&amp;w=406.4&amp;h=406.4&amp;b=25.4&amp;r=63.5">Seigaiha</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Tap a pattern name to load it into the tool.</p>
+
+  {{AD_MIDDLE}}
+
+  <h2>Tips for neat sashiko</h2>
+  <ul class="notes">
+    <li>Make the stitches on the front a little longer than the gaps. About 3 to 2 is the classic look. In hitomezashi, stitch and gap are the same length.</li>
+    <li>At the corners, finish with a full stitch so the point looks sharp.</li>
+    <li>Where many lines meet, like the center of an asanoha star, leave a tiny gap instead of crossing the threads. The preview already shows this.</li>
+    <li>Do not pull the thread tight. Leave a little slack when you turn, then smooth the fabric with your fingers.</li>
+    <li>Stitch a small test piece first. It shows how your thread, needle and fabric work together.</li>
+  </ul>
+
+  <h2>Moving the pattern to fabric</h2>
+  <p>On light fabric, put the print under the cloth and trace it with a water-soluble pen on a window or light box. On dark fabric, use sashiko or dressmaker's carbon paper and a blunt stylus, or trace the pattern onto water-soluble stabilizer and stitch right through it. Always test your pen on a scrap first.</p>
+
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>Is it free?</summary><p>Yes. There is no account, and you can print as many patterns as you like.</p></details>
+    <details><summary>What is hitomezashi?</summary><p>It is a type of sashiko made with straight rows of single stitches on a grid. Each row starts with a stitch or a gap, and when the vertical and horizontal rows meet, they form stairs, boxes, crosses and diamonds.</p></details>
+    <details><summary>Can I turn my name into a pattern?</summary><p>Yes. Choose Hitomezashi and type a name into each box. Vowels, including Y, start with a stitch and consonants start with a gap, so every name gives its own pattern.</p></details>
+    <details><summary>My pattern is bigger than one page. What now?</summary><p>The PDF splits it over several pages. Each page overlaps the next one a little. Lay the dashed join lines on top of each other, check that the pattern continues, and tape the pages together.</p></details>
+    <details><summary>Why is the stitched area smaller than my fabric?</summary><p>The tool keeps only whole repeats and centers them, so no motif is cut in half. Change the repeat a little to fill more space, or turn that option off.</p></details>
+  </div>
+
+  {{AD_BOTTOM}}
+  <section class="related"><h3>Sashiko patterns to try next</h3><div class="grid small">{{RELATED}}</div></section>
+</article>

@@ -147,6 +147,7 @@
  },
  {
   "slug": "sashiko-kakinohana-pattern",
+  "maker": "m=hito&vc=110&hc=110&g=5",
   "section": "sashiko",
   "title": "Kaki no Hana: A Simple Sashiko Pattern for Beginners (Persimmon Flowers)",
   "category": "Sashiko Patterns",
@@ -398,6 +399,7 @@
  },
  {
   "slug": "sashiko-denim-jacket-refashion",
+  "maker": "p=shippo&r=30",
   "section": "sashiko",
   "title": "Denim Jacket Refashion with Sashiko (Shippo Tsunagi Thrift Flip)",
   "category": "Sashiko Projects",
@@ -1383,6 +1385,7 @@
  },
  {
   "slug": "sashiko-shippo-tsunagi-pattern",
+  "maker": "p=shippo&r=80",
   "section": "sashiko",
   "title": "Shippo Tsunagi Sashiko Pattern for Beginners (Overlapping Circles)",
   "category": "Sashiko Patterns",
