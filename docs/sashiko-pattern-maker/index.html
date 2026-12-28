@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css?v=206c4a99">
 
-<link rel="stylesheet" href="/css/maker.css?v=96932747">
+<link rel="stylesheet" href="/css/maker.css?v=4b858fd6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sashiko Pattern Maker", "url": "https://hyggemakers.com/sashiko-pattern-maker/", "description": "Free sashiko pattern maker and thread calculator. Choose a traditional pattern, make hitomezashi from a name, or draw your own, then print it full size.", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body class="theme-sashiko">
@@ -63,7 +63,7 @@
       <p id="mk-msg" class="mk-msg" role="status"></p>
     </div>
     <ul class="mk-results" aria-live="polite">
-      <li class="big"><small>Thread you need</small><b id="r-thread"></b><span id="r-skein"></span></li>
+      <li class="big"><small>Thread you need</small><b id="r-thread"></b><span id="r-skein"></span><div id="r-threads"></div></li>
       <li><small>Cut fabric</small><b id="r-cut"></b><span id="r-cut2"></span></li>
       <li><small>Stitched area</small><b id="r-area"></b><span id="r-rep"></span></li>
       <li><small>Stitches</small><b id="r-st"></b><span id="r-spi"></span></li>
@@ -94,8 +94,9 @@
       </div>
 
       <div data-panel="draw">
-        <p class="mk-help">Drag between grid points to draw one repeat. Tap a line to select it.</p>
+        <p class="mk-help">Drag between grid points to draw one repeat. Tap a line to select it. For more thread colors, choose 2 or 3 in step 3, then pick a thread here.</p>
         <svg id="mk-pad" class="mk-pad" role="application" aria-label="Drawing grid for one pattern repeat"></svg>
+        <div class="mk-row mk-pen" id="mk-pen" role="group" aria-label="Thread for new lines"></div>
         <div class="mk-row">
           <button type="button" class="mk-btn" data-act="undo">Undo</button>
           <button type="button" class="mk-btn" data-act="redo">Redo</button>
@@ -144,7 +145,13 @@
         <label class="mk-field">Extra for turns and tails<select data-sel="al"><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select></label>
       </div>
       <div class="mk-colors"><span>Fabric</span><div id="mk-cloth"></div><input type="color" data-color="c" aria-label="Custom fabric color"></div>
-      <div class="mk-colors"><span>Thread</span><div id="mk-thread"></div><input type="color" data-color="t" aria-label="Custom thread color"></div>
+      <div class="mk-colors"><span>Threads</span><div class="mk-seg" role="group" aria-label="Number of thread colors">
+        <button type="button" data-nt="1">1 color</button><button type="button" data-nt="2">2 colors</button><button type="button" data-nt="3">3 colors</button>
+      </div></div>
+      <div class="mk-colors" data-thread="1"><span>Thread 1</span><div id="mk-thread"></div><input type="color" data-color="t" aria-label="Custom color for thread 1"></div>
+      <div class="mk-colors" data-thread="2"><span>Thread 2</span><div id="mk-thread2"></div><input type="color" data-color="t2" aria-label="Custom color for thread 2"></div>
+      <div class="mk-colors" data-thread="3"><span>Thread 3</span><div id="mk-thread3"></div><input type="color" data-color="t3" aria-label="Custom color for thread 3"></div>
+      <label class="mk-field" id="mk-layout">How to use the colors<select id="mk-ca"></select></label>
     </fieldset>
 
     <fieldset>
@@ -217,6 +224,7 @@
     <details><summary>Is it free?</summary><p>Yes. There is no account, and you can print as many patterns as you like.</p></details>
     <details><summary>What is hitomezashi?</summary><p>It is a type of sashiko made with straight rows of single stitches on a grid. Each row starts with a stitch or a gap, and when the vertical and horizontal rows meet, they form stairs, boxes, crosses and diamonds.</p></details>
     <details><summary>Can I turn my name into a pattern?</summary><p>Yes. Choose Hitomezashi and type a name into each box. Vowels, including Y, start with a stitch and consonants start with a gap, so every name gives its own pattern.</p></details>
+    <details><summary>Can I use more than one thread color?</summary><p>Yes, up to three. Choose 2 or 3 colors in step 3, then pick how to use them, for example in rows or in different parts of the motif. If you draw your own pattern, you can choose a thread for every line. The calculator shows how much you need of each color.</p></details>
     <details><summary>My pattern is bigger than one page. What now?</summary><p>The PDF splits it over several pages. Each page overlaps the next one a little. Lay the dashed join lines on top of each other, check that the pattern continues, and tape the pages together.</p></details>
     <details><summary>Why is the stitched area smaller than my fabric?</summary><p>The tool keeps only whole repeats and centers them, so no motif is cut in half. Change the repeat a little to fill more space, or turn that option off.</p></details>
   </div>
@@ -248,8 +256,8 @@
   </div>
 </a></div></section>
 </article>
-<script src="/js/sashiko-core.js?v=47cd6b79"></script>
-<script src="/js/sashiko-maker.js?v=c2aa5abd"></script>
+<script src="/js/sashiko-core.js?v=19f6e3ab"></script>
+<script src="/js/sashiko-maker.js?v=a56aa6a4"></script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">

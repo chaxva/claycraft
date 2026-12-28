@@ -18,12 +18,14 @@
     p[0] = x1; p[1] = y1; p[2 * n] = x2; p[2 * n + 1] = y2;
     return { p: p, f: f || 0 };
   }
+  // Color info for edges: c = part of the motif, ax/ay = the motif's own center (for rows, columns, diagonals).
+  function tag(edges, c, ax, ay) { edges.forEach(function (d) { d.c = c; d.ax = ax || 0; d.ay = ay || 0; }); return edges; }
   function diamond(cx, cy, w, h, f) { return poly([[cx, cy - h], [cx + w, cy], [cx, cy + h], [cx - w, cy]], f); }
 
   function seigaiha(R) {
     var r = R / 2, out = [];
     function wave(cx, cy) {
-      [r, r * 2 / 3, r / 3].forEach(function (q) {
+      [r, r * 2 / 3, r / 3].forEach(function (q, ring) {
         // visible = upper half that is not covered by the three waves in front
         function vis(t) {
           var x = q * Math.cos(t), y = -q * Math.sin(t), e = r - 1e-6;
@@ -39,14 +41,14 @@
             if (!v) run.push(edge(prev, t));
             var p = [];
             run.forEach(function (k) { p.push(cx + q * Math.cos(k), cy - q * Math.sin(k)); });
-            if (run[run.length - 1] - run[0] > 0.05) out.push({ p: p, f: 0 });
+            if (run[run.length - 1] - run[0] > 0.05) out.push({ p: p, f: 0, c: ring, ax: cx, ay: cy });
             run = null;
           }
         }
       });
     }
     wave(0, 0); wave(r, r / 2);
-    return { w: R, h: r, e: out };
+    return { w: R, h: r, dx: r, dy: r / 2, stag: true, e: out };
   }
 
   /* Pattern library. r = default repeat, min = smallest sensible repeat, travel = extra thread for hops between motifs. */
@@ -55,18 +57,18 @@
       var s = R / S3, h = s / 2, w = R / 2, q = R / 6, e = [];
       [[0, 0], [w, h]].forEach(function (o) {
         var x = o[0], y = o[1];
-        e.push(line(x, y, x, y + s, OPEN), line(x, y, x + w, y + h, OPEN), line(x, y, x - w, y + h, OPEN));
-        [[2 * q, 0], [q, h], [-q, h], [-2 * q, 0], [-q, -h], [q, -h]].forEach(function (c) { e.push(line(x, y, x + c[0], y + c[1], OPEN)); });
+        e = e.concat(tag([line(x, y, x, y + s, OPEN)], 2, x, y), tag([line(x, y, x + w, y + h, OPEN), line(x, y, x - w, y + h, OPEN)], 0, x, y));
+        [[2 * q, 0], [q, h], [-q, h], [-2 * q, 0], [-q, -h], [q, -h]].forEach(function (c) { e = e.concat(tag([line(x, y, x + c[0], y + c[1], OPEN)], 1, x, y)); });
       });
-      return { w: R, h: s, e: e };
+      return { w: R, h: s, dx: w, dy: h, stag: true, e: e };
     } },
     shippo: { name: 'Shippo Tsunagi', en: 'Seven treasures', cat: 'Curves', r: 40, min: 15, tile: function (R) {
       var r = R / 2, e = [];
-      [[0, 0], [r, r]].forEach(function (c) {
+      [[0, 0], [r, r]].forEach(function (c, k) {
         var n = [[r, 0], [0, r], [-r, 0], [0, -r]];
-        n.forEach(function (a, i) { var b = n[(i + 1) % 4]; e.push(arc(c[0] + a[0], c[1] + a[1], c[0] + b[0], c[1] + b[1], 1, OPEN)); });
+        n.forEach(function (a, i) { var b = n[(i + 1) % 4]; e = e.concat(tag([arc(c[0] + a[0], c[1] + a[1], c[0] + b[0], c[1] + b[1], 1, OPEN)], k, c[0], c[1])); });
       });
-      return { w: R, h: R, e: e };
+      return { w: R, h: R, dx: r, dy: r, stag: true, e: e };
     } },
     seigaiha: { name: 'Seigaiha', en: 'Ocean waves', cat: 'Curves', r: 50, min: 25, tile: seigaiha },
     kikko: { name: 'Kikko', en: 'Tortoiseshell', cat: 'Shapes', r: 35, min: 15, tile: function (R) {
@@ -74,25 +76,25 @@
       function hex(cx, cy, k, f) {
         return poly([[0, -a], [R / 2, -a / 2], [R / 2, a / 2], [0, a], [-R / 2, a / 2], [-R / 2, -a / 2]].map(function (p) { return [cx + p[0] * k, cy + p[1] * k]; }), f);
       }
-      [[0, 0], [R / 2, 1.5 * a]].forEach(function (c) { e = e.concat(hex(c[0], c[1], 1, OPEN), hex(c[0], c[1], 0.55, 0)); });
-      return { w: R, h: 3 * a, e: e };
+      [[0, 0], [R / 2, 1.5 * a]].forEach(function (c) { e = e.concat(tag(hex(c[0], c[1], 1, OPEN), 0, c[0], c[1]), tag(hex(c[0], c[1], 0.55, 0), 1, c[0], c[1])); });
+      return { w: R, h: 3 * a, dx: R / 2, dy: 1.5 * a, stag: true, e: e };
     } },
     hishi: { name: 'Hishi', en: 'Diamonds', cat: 'Shapes', r: 35, min: 15, tile: function (R) {
       var h = R * 0.6;
-      return { w: R, h: h, e: diamond(R / 2, h / 2, R / 2, h / 2, OPEN).concat(diamond(R / 2, h / 2, R / 4, h / 4), diamond(0, 0, R / 4, h / 4)) };
+      return { w: R, h: h, dx: R / 2, dy: h / 2, stag: true, e: tag(diamond(R / 2, h / 2, R / 2, h / 2, OPEN), 0, R / 2, h / 2).concat(tag(diamond(R / 2, h / 2, R / 4, h / 4), 1, R / 2, h / 2), tag(diamond(0, 0, R / 4, h / 4), 2)) };
     } },
     masu: { name: 'Masu', en: 'Nested squares', cat: 'Shapes', r: 35, min: 20, travel: 1.2, tile: function (R) {
       var e = [];
-      [0.9, 0.56, 0.22].forEach(function (k) { var a = R * (1 - k) / 2, b = R - a; e = e.concat(poly([[a, a], [b, a], [b, b], [a, b]])); });
+      [0.9, 0.56, 0.22].forEach(function (k, n) { var a = R * (1 - k) / 2, b = R - a; e = e.concat(tag(poly([[a, a], [b, a], [b, b], [a, b]]), n)); });
       return { w: R, h: R, e: e };
     } },
     uroko: { name: 'Uroko', en: 'Fish scales', cat: 'Shapes', r: 30, min: 10, tile: function (R) {
       var h = R * S3 / 2, e = [];
       [[0, 0], [R / 2, h]].forEach(function (o) {
         var x = o[0], y = o[1];
-        e.push(line(x, y, x + R, y, OPEN), line(x, y, x + R / 2, y + h, OPEN), line(x, y, x - R / 2, y + h, OPEN));
+        e = e.concat(tag([line(x, y, x + R, y, OPEN)], 0, x, y), tag([line(x, y, x + R / 2, y + h, OPEN)], 1, x, y), tag([line(x, y, x - R / 2, y + h, OPEN)], 2, x, y));
       });
-      return { w: R, h: 2 * h, e: e };
+      return { w: R, h: 2 * h, dx: R / 2, dy: h, stag: true, e: e };
     } },
     yamagata: { name: 'Yamagata', en: 'Mountains', cat: 'Lines', r: 30, min: 12, tile: function (R) {
       var h = R / 3;
@@ -100,33 +102,33 @@
     } },
     yabane: { name: 'Yabane', en: 'Arrow feathers', cat: 'Lines', r: 40, min: 20, tile: function (R) {
       var c = R / 2, h = R / 4;
-      return { w: R, h: h, e: [line(0, 0, 0, h, OPEN), line(c, 0, c, h, OPEN), line(0, 0, c, h, OPEN), line(c, h, R, 0, OPEN)] };
+      return { w: R, h: h, dx: c, e: tag([line(0, 0, 0, h, OPEN)], 0).concat(tag([line(c, 0, c, h, OPEN)], 0, c), tag([line(0, 0, c, h, OPEN)], 1), tag([line(c, h, R, 0, OPEN)], 2, c)) };
     } },
     fundo: { name: 'Fundo Tsunagi', en: 'Linked weights', cat: 'Curves', r: 50, min: 20, tile: function (R) {
       var a = R / 2, z = a / 2, e = [], i, j;   // shifted half a cell so the border cuts evenly
       for (i = 0; i < 2; i++) for (j = 0; j < 2; j++) {
         var k = (i + j) % 2 ? -1 : 1, x = i * a + z, y = j * a + z;
-        e.push(arc(x, y, x + a, y, k, OPEN), arc(x, y, x, y + a, k, OPEN));
+        e = e.concat(tag([arc(x, y, x + a, y, k, OPEN)], 0, i * a, j * a), tag([arc(x, y, x, y + a, k, OPEN)], 1, i * a, j * a));
       }
-      return { w: R, h: R, e: e };
+      return { w: R, h: R, dx: a, dy: a, e: e };
     } },
     tatewaku: { name: 'Tatewaku', en: 'Rising steam', cat: 'Curves', r: 40, min: 20, tile: function (R) {
       var H = R * 1.4, A = R / 7, e = [];
-      [[R / 4, 1], [R * 3 / 4, -1]].forEach(function (c) {
+      [[R / 4, 1], [R * 3 / 4, -1]].forEach(function (c, n) {
         [0, 1].forEach(function (k) {
           var p = [];
           for (var i = 0; i <= 16; i++) { var y = H / 2 * (k + i / 16); p.push(c[0] - c[1] * A * Math.cos(2 * Math.PI * y / H), y); }
-          e.push({ p: p, f: OPEN });
+          e.push({ p: p, f: OPEN, c: n, ax: n * R / 2, ay: k * H / 2 });
         });
       });
-      return { w: R, h: H, e: e };
+      return { w: R, h: H, dx: R / 2, dy: H / 2, e: e };
     } },
     koshi: { name: 'Koshi', en: 'Simple grid', cat: 'Lines', r: 20, min: 8, tile: function (R) {
-      return { w: R, h: R, e: [line(0, 0, R, 0, OPEN), line(0, 0, 0, R, OPEN)] };
+      return { w: R, h: R, e: tag([line(0, 0, R, 0, OPEN)], 0).concat(tag([line(0, 0, 0, R, OPEN)], 1)) };
     } },
     juji: { name: 'Jujizashi', en: 'Little crosses', cat: 'Lines', r: 12, min: 8, travel: 2, tile: function (R) {
       var c = R / 2, a = R / 4;
-      return { w: R, h: R, e: [line(c - a, c, c + a, c, SINGLE), line(c, c - a, c, c + a, SINGLE)] };
+      return { w: R, h: R, e: tag([line(c - a, c, c + a, c, SINGLE)], 0).concat(tag([line(c, c - a, c, c + a, SINGLE)], 1)) };
     } }
   };
 
@@ -199,6 +201,7 @@
     var k = R / n, e = segs.map(function (s) {
       return s[4] ? arc(s[0] * k, s[1] * k, s[2] * k, s[3] * k, s[4]) : line(s[0] * k, s[1] * k, s[2] * k, s[3] * k);
     });
+    e.forEach(function (d, i) { d.c = segs[i][5] || 0; });
     var ends = {};
     e.forEach(function (d, i) {
       var p = d.p, m = p.length, s = segs[i];
@@ -219,18 +222,32 @@
     return { w: R, h: R, e: e, brick: brick };
   }
 
-  /* o: { m:'lib'|'hito'|'draw', p, w, h, b, r, g, st, gp, vc, hc, n, segs, off, whole }
-     returns { W, H (stitched area), ox, oy (offset inside the finished piece), nx, ny, st:[polyline], len, step } */
+  // Ways to spread 2 or 3 threads over the design. The first one is the default.
+  function layouts(o) {
+    if (o.nt < 2) return [];
+    if (o.m === 'hito') return o.nt === 2 ? ['part', 'row'] : ['row'];
+    if (o.m === 'draw') return ['part', 'row', 'col', 'diag'];
+    var top = 0;
+    (PATTERNS[o.p] || PATTERNS.asanoha).tile(40).e.forEach(function (d) { top = Math.max(top, d.c || 0); });
+    return (top + 1 >= o.nt ? ['part'] : []).concat(['row', 'col', 'diag']);
+  }
+
+  /* o: { m:'lib'|'hito'|'draw', p, w, h, b, r, g, st, gp, vc, hc, n, segs, off, whole, nt (1-3 threads), ca (layout) }
+     returns { W, H (stitched area), ox, oy (offset inside the finished piece), nx, ny, st:[polyline with .c = thread index], len, lens (per thread), step } */
   function build(o) {
-    var AW = Math.max(5, o.w - 2 * o.b), AH = Math.max(5, o.h - 2 * o.b), out = [], len = 0, W = AW, H = AH, nx, ny, step, i, j;
+    var AW = Math.max(5, o.w - 2 * o.b), AH = Math.max(5, o.h - 2 * o.b), out = [], lens = [0, 0, 0], nt = o.nt || 1, how = layouts(o), W = AW, H = AH, nx, ny, step, i, j;
+    how = how.indexOf(o.ca) > -1 ? o.ca : how[0];
+    function put(p, c) { p.c = c; out.push(p); }
     if (o.m === 'hito') {
       var g = o.g, v = bits(o.vc), h = bits(o.hc);
       nx = Math.max(1, Math.floor(AW / g + 1e-6)); ny = Math.max(1, Math.floor(AH / g + 1e-6));
       W = nx * g; H = ny * g; step = g;
       var d = Math.min(0.5, g * 0.07);
-      for (i = 0; i <= nx; i++) for (j = v[i % v.length] === '1' ? 0 : 1; j < ny; j += 2) out.push([i * g, j * g + d, i * g, (j + 1) * g - d]);
-      for (j = 0; j <= ny; j++) for (i = h[j % h.length] === '1' ? 0 : 1; i < nx; i += 2) out.push([i * g + d, j * g, (i + 1) * g - d, j * g]);
-      len = (nx + 1) * H + (ny + 1) * W;
+      var line1 = function (n, dir) { return nt < 2 ? 0 : how === 'part' ? dir : n % nt; };
+      for (i = 0; i <= nx; i++) for (j = v[i % v.length] === '1' ? 0 : 1; j < ny; j += 2) put([i * g, j * g + d, i * g, (j + 1) * g - d], line1(i, 0));
+      for (j = 0; j <= ny; j++) for (i = h[j % h.length] === '1' ? 0 : 1; i < nx; i += 2) put([i * g + d, j * g, (i + 1) * g - d, j * g], line1(j, 1));
+      for (i = 0; i <= nx; i++) lens[line1(i, 0)] += H;
+      for (j = 0; j <= ny; j++) lens[line1(j, 1)] += W;
     } else {
       var P = PATTERNS[o.p] || PATTERNS.asanoha, T = o.m === 'draw' ? drawnTile(o.r, o.n, o.segs, o.off) : P.tile(o.r), travel = o.m === 'draw' ? 1 : P.travel || 1;
       nx = AW / T.w; ny = AH / T.h; step = o.m === 'draw' ? o.r / o.n : null;
@@ -250,12 +267,18 @@
           if (seen[key]) continue;
           seen[key] = 1;
           var mv = function (q) { var r = q.slice(); for (var z = 0; z < r.length; z += 2) { r[z] += X; r[z + 1] += Y; } return r; };
-          clip(mv(p), W, H).forEach(function (q) { len += plen(q) * travel; });
-          cuts[k].d.forEach(function (s) { clip(mv(s), W, H).forEach(function (q) { if (plen(q) > 0.7) out.push(q); }); });
+          var ed = cuts[k].e, col = 0;
+          if (nt > 1) {
+            var cx = Math.round((i * T.w + (ed.ax || 0)) / (T.dx || T.w)), cy = Math.round((j * T.h + (ed.ay || 0)) / (T.dy || T.h));
+            col = how === 'part' ? ed.c || 0 : how === 'row' ? cy : how === 'col' ? cx : T.stag ? Math.round((cx + cy) / 2) : cx + cy;
+            col = ((col % nt) + nt) % nt;
+          }
+          clip(mv(p), W, H).forEach(function (q) { lens[col] += plen(q) * travel; });
+          cuts[k].d.forEach(function (s) { clip(mv(s), W, H).forEach(function (q) { if (plen(q) > 0.7) put(q, col); }); });
         }
       }
     }
-    return { W: W, H: H, ox: (o.w - W) / 2, oy: (o.h - H) / 2, nx: nx, ny: ny, st: out, len: len, step: step };
+    return { W: W, H: H, ox: (o.w - W) / 2, oy: (o.h - H) / 2, nx: nx, ny: ny, st: out, len: lens[0] + lens[1] + lens[2], lens: lens, step: step };
   }
 
   var PAPER = { letter: [215.9, 279.4], a4: [210, 297] }, MARGIN = 10, FOOT = 14, LAP = 10;
@@ -270,6 +293,9 @@
     return b.cols * b.rows < a.cols * a.rows ? b : a;
   }
 
+  // Print colors stay dark on paper whatever the real thread is; widths differ too, for black-and-white printers.
+  var INK = [['0.15 0.15 0.15', '#262626', 0.55], ['0.78 0.16 0.12', '#c7291f', 0.95], ['0.08 0.36 0.72', '#145cb8', 0.35]];
+
   /* Full-size, tiled PDF. t: { title, info, solid (continuous lines), mirror, grid, inch } */
   function pdf(o, t) {
     var K = 72 / 25.4, B = build(t.solid ? Object.assign({}, o, { st: 1e5, gp: 0.01 }) : o), L = pages(B.W, B.H, o.paper), objs = [], kids = [];
@@ -282,7 +308,7 @@
         var x = t.mirror ? B.W - p[i] : p[i], y = p[i + 1];
         q.push(x, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
-      return { q: q, x0: x0, x1: x1, y0: y0, y1: y1 };
+      return { c: p.c, q: q, x0: x0, x1: x1, y0: y0, y1: y1 };
     });
     objs[1] = '<</Type/Catalog/Pages 2 0 R>>';
     objs[3] = '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>';
@@ -299,9 +325,10 @@
         for (var gy = Math.ceil(Y / B.step - 1e-6) * B.step; gy <= Y2 + 0.01; gy += B.step) ln(X, gy, X2, gy);
       }
       s.push('0.7 G 0.4 w ' + px(0) + ' ' + py(B.H) + ' ' + f(B.W) + ' ' + f(B.H) + ' re S');
-      s.push('0.15 G ' + f(0.55) + ' w');
+      var ink = -1;
       paths.forEach(function (p) {
         if (p.x1 < X || p.x0 > X + L.cw || p.y1 < Y || p.y0 > Y + L.ch) return;
+        if (p.c !== ink) { ink = p.c; s.push(INK[ink][0] + ' RG ' + f(INK[ink][2]) + ' w'); }
         var a = [];
         for (var i = 0; i < p.q.length; i += 2) a.push(px(p.q[i]) + ' ' + py(p.q[i + 1]) + (i ? ' l' : ' m'));
         s.push(a.join(' ') + ' S');
@@ -336,14 +363,15 @@
   }
 
   function svg(o, t) {
-    var B = build(o), d = B.st.map(function (p) {
+    var B = build(o), d = ['', '', ''];
+    B.st.forEach(function (p) {
       var a = '';
       for (var i = 0; i < p.length; i += 2) a += (i ? 'L' : 'M') + (t.mirror ? B.W - p[i] : p[i]).toFixed(2) + ' ' + p[i + 1].toFixed(2);
-      return a;
-    }).join('');
+      d[p.c] += a;
+    });
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + B.W.toFixed(2) + 'mm" height="' + B.H.toFixed(2) + 'mm" viewBox="0 0 ' + B.W.toFixed(2) + ' ' + B.H.toFixed(2) +
-      '"><path d="' + d + '" fill="none" stroke="#222" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      '">' + d.map(function (q, i) { return q && '<path id="thread-' + (i + 1) + '" d="' + q + '" fill="none" stroke="' + INK[i][1] + '" stroke-width="' + INK[i][2] + '" stroke-linecap="round" stroke-linejoin="round"/>'; }).join('') + '</svg>';
   }
 
-  root.SashikoCore = { PATTERNS: PATTERNS, HITO: HITO, bits: bits, build: build, pages: pages, pdf: pdf, svg: svg };
+  root.SashikoCore = { PATTERNS: PATTERNS, HITO: HITO, bits: bits, layouts: layouts, build: build, pages: pages, pdf: pdf, svg: svg };
 })(typeof window !== 'undefined' ? window : globalThis);
