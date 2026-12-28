@@ -48,6 +48,27 @@ SECTIONS = {
         "description": "Sashiko embroidery patterns and visible mending ideas with materials lists, tips, and easy tutorials.",
         "empty": "The first sashiko patterns are coming soon. Check back shortly!",
     },
+    # Sections with "soon": True show a "Coming soon" page. When the first design is ready, remove the flag.
+    "macrame": {
+        "name": "Macrame",
+        "soon": True,
+        "title": "Macrame Ideas",
+        "h1": "Macrame is<br>coming soon",
+        "lead": "Easy knotted wall hangings, plant hangers and cozy home decor for beginners. We are getting the first designs ready.",
+        "blurb": "Knotted wall hangings, plant hangers and cozy home decor.",
+        "description": "Macrame ideas and easy tutorials for beginners are coming soon to HyggeMakers.",
+        "empty": "Coming soon",
+    },
+    "paper-crafts": {
+        "name": "Paper Crafts",
+        "soon": True,
+        "title": "Paper Craft Ideas",
+        "h1": "Paper crafts are<br>coming soon",
+        "lead": "Simple things to make from paper, from handmade books and cards to decorations. We are getting the first designs ready.",
+        "blurb": "Handmade books, cards, decorations and more made from paper.",
+        "description": "Paper craft ideas and easy tutorials for beginners are coming soon to HyggeMakers.",
+        "empty": "Coming soon",
+    },
 }
 
 
@@ -103,6 +124,27 @@ def picture(d, cls="hero-img"):
             f'<span>{e(d["category"])}</span></div>')
 
 
+def sec_logo(key, cls, size):
+    """A section's logo. Decorative: the section name is always written next to it."""
+    return f'<img class="{cls}" src="{asset(f"images/logo/{key}.svg")}" alt="" width="{size}" height="{size}">'
+
+
+def brand():
+    """Main logo in one line (four-craft mark + wordmark) for the header."""
+    return (f'<a class="logo" href="/" aria-label="{SITE["name"]} home">'
+            f'<img class="logo-mark" src="{asset("images/logo/mark.svg")}" alt="" width="50" height="50">'
+            f'<img class="logo-word" src="{asset("images/logo/wordmark.svg")}" alt="{SITE["name"]}" width="103" height="47"></a>')
+
+
+def section_nav(section):
+    """Section logos in the header; the name unfolds on hover, focus, and always shows on touch screens."""
+    return "".join(
+        f'<a class="sec-link link-{k}{" on" if k == section else ""}" href="/{k}/"'
+        f'{" aria-current=" + chr(34) + "true" + chr(34) if k == section else ""}>'
+        f'{sec_logo(k, "sec-logo", 46)}<span class="sec-name">{e(S["name"])}</span></a>'
+        for k, S in SECTIONS.items())
+
+
 def page(title, description, body, canonical, extra_head="", section=None):
     ads = ""
     if SITE["adsense_client"]:
@@ -122,8 +164,8 @@ def page(title, description, body, canonical, extra_head="", section=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{asset('apple-touch-icon.png')}">
 <link rel="stylesheet" href="/css/style.css?v={CSS_VER}">
 {ads}
 {extra_head}
@@ -132,10 +174,9 @@ def page(title, description, body, canonical, extra_head="", section=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
+    {brand()}
     <nav class="nav-sections" aria-label="Sections">
-      <a class="sec-pill pill-clay{' on' if section == 'clay' else ''}" href="/clay/">Clay</a>
-      <a class="sec-pill pill-sashiko{' on' if section == 'sashiko' else ''}" href="/sashiko/">Sashiko</a>
+      {section_nav(section)}
     </nav>
     <nav class="nav">
       <a class="nav-extra" href="/about/">About</a>
@@ -150,12 +191,11 @@ def page(title, description, body, canonical, extra_head="", section=None):
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Hygge<span class="clay">Makers</span></span></a>
+      <a class="logo-full" href="/"><img src="{asset('images/logo/main.svg')}" alt="{SITE['name']}" width="140" height="150" loading="lazy"></a>
       <p>{SITE['tagline']}.</p>
     </div>
     <nav class="footer-nav">
-      <a href="/clay/">Clay</a>
-      <a href="/sashiko/">Sashiko</a>
+      {"".join(f'<a href="/{k}/">{e(S["name"])}</a>' for k, S in SECTIONS.items())}
       <a href="/{MAKER['slug']}/">Pattern maker</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
@@ -366,13 +406,29 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
 
     by_sec = {k: [d for d in designs if sec_of(d) == k] for k in SECTIONS}
 
-    # section hubs: /clay/, /sashiko/
+    # section hubs: /clay/, /sashiko/, ...
     for key, S in SECTIONS.items():
         items = by_sec[key]
+        if S.get("soon"):
+            others = " ".join(f'<a class="btn btn-{k}" href="/{k}/">{e(o["name"])} designs</a>'
+                              for k, o in SECTIONS.items() if not o.get("soon"))
+            soon = f"""<section class="hero hero-{key} hero-soon">
+  <div class="wrap">
+    {sec_logo(key, "soon-logo", 150)}
+    <h1>{S['h1']}</h1>
+    <p>{e(S['lead'])}</p>
+    <p class="soon-more">Until then, take a look at what is ready to make:</p>
+    <div class="soon-btns">{others}</div>
+  </div>
+</section>"""
+            # nothing to index yet, so search engines are asked to skip it until designs arrive
+            write(f"{key}/index.html", page(f"{S['title']} (Coming Soon) | {SITE['name']}", S["description"], soon,
+                                            f"/{key}/", '<meta name="robots" content="noindex, follow">', section=key))
+            continue
         inner = grid_with_chips(items) if items else f'<p class="empty">{e(S["empty"])}</p>'
         hub = f"""<section class="hero hero-{key}">
   <div class="wrap">
-    <span class="eyebrow">{e(S['name'])}</span>
+    {sec_logo(key, "hero-logo", 92)}
     <h1>{S['h1']}</h1>
     <p>{e(S['lead'])}</p>
   </div>
@@ -387,9 +443,10 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
 
     # home: section tiles + latest designs
     tiles = "".join(f"""<a class="sec-tile tile-{key}" href="/{key}/">
+      {sec_logo(key, "tile-logo", 96)}
       <span class="tile-name">{e(S['name'])}</span>
       <span class="tile-blurb">{e(S['blurb'])}</span>
-      <span class="tile-count">{f"{len(by_sec[key])} design{'s' if len(by_sec[key]) != 1 else ''}" if by_sec[key] else "Coming soon"} &rarr;</span>
+      <span class="tile-count">{f"{len(by_sec[key])} design{'s' if len(by_sec[key]) != 1 else ''}" if by_sec[key] else "Coming soon"}{" &rarr;" if by_sec[key] else ""}</span>
     </a>""" for key, S in SECTIONS.items())
     latest = "".join(card(d) for d in designs[:9])
     home = f"""<section class="hero hero-site">
@@ -421,7 +478,7 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
     for slug, (title, desc, inner) in PAGES.items():
         write(f"{slug}/index.html", simple_page(slug, title, desc, inner))
 
-    urls = ["/"] + [f"/{k}/" for k in SECTIONS] + [f"/{MAKER['slug']}/"] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
+    urls = ["/"] + [f"/{k}/" for k, S in SECTIONS.items() if not S.get("soon")] + [f"/{MAKER['slug']}/"] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sitemap)
