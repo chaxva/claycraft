@@ -65,6 +65,20 @@ e = html.escape
 CSS_VER = hashlib.md5((ROOT / "docs" / "css" / "style.css").read_bytes()).hexdigest()[:8]
 
 
+# Sashiko pattern maker (interactive tool). Change the name here and rebuild; the address stays the same.
+MAKER = {
+    "name": "SashiGrid",
+    "slug": "sashiko-pattern-maker",
+    "description": "Free sashiko pattern maker and thread calculator. Choose a traditional pattern, make hitomezashi from a name, "
+                   "or draw your own, then print it full size.",
+}
+
+
+def asset(rel):
+    """Asset URL with a cache-busting version."""
+    return f"/{rel}?v={hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]}"
+
+
 def fmt_date(iso):
     return date.fromisoformat(iso).strftime("%B %-d, %Y")
 
@@ -142,6 +156,7 @@ def page(title, description, body, canonical, extra_head="", section=None):
     <nav class="footer-nav">
       <a href="/clay/">Clay</a>
       <a href="/sashiko/">Sashiko</a>
+      <a href="/{MAKER['slug']}/">Pattern maker</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
@@ -275,6 +290,8 @@ def design_page(d, designs, i):
 
   {f'<h2>Questions</h2><div class="faq">{faq}</div>' if faq else ''}
 
+  {maker_banner(d) if sec == "sashiko" else ""}
+
   {ad_slot('bottom')}
 
   <section class="related">
@@ -284,6 +301,33 @@ def design_page(d, designs, i):
   {pn}
 </article>"""
     return page(f"{d['title']} | {SITE['name']}", d["summary"], body, f"/{d['slug']}/", head, sec)
+
+
+def maker_banner(design=None):
+    """Link to the pattern maker. A design's "maker" field opens it with matching settings."""
+    link = f"/{MAKER['slug']}/" + (f"#{design['maker']}" if design and design.get("maker") else "")
+    text = ("Set your own size, see how much thread you need, and print this pattern full size."
+            if design and design.get("maker") else
+            "Pick or draw a sashiko pattern, set your size, see how much thread you need, and print it full size.")
+    return (f'<a class="maker-banner" href="{e(link)}"><span><b>{MAKER["name"]}: free sashiko pattern maker</b>'
+            f'<span>{text}</span></span><span class="go">Open the tool &rarr;</span></a>')
+
+
+def maker_page(sashiko):
+    body = (ROOT / "src" / "maker.html").read_text(encoding="utf-8")
+    related = [d for d in sashiko if d["category"] == "Sashiko Patterns"][:3]
+    for key, value in {"NAME": MAKER["name"], "AD_TOP": ad_slot("top"), "AD_MIDDLE": ad_slot("middle"),
+                       "AD_BOTTOM": ad_slot("bottom"), "RELATED": "".join(card(d) for d in related)}.items():
+        body = body.replace("{{" + key + "}}", value)
+    body += f'<script src="{asset("js/sashiko-core.js")}"></script>\n<script src="{asset("js/sashiko-maker.js")}"></script>'
+    schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": MAKER["name"],
+              "url": f"{SITE['url']}/{MAKER['slug']}/", "description": MAKER["description"],
+              "applicationCategory": "DesignApplication", "operatingSystem": "Any",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    head = (f'<link rel="stylesheet" href="{asset("css/maker.css")}">\n'
+            f'<script type="application/ld+json">{json.dumps(schema)}</script>')
+    return page(f"Sashiko Pattern Maker & Thread Calculator (Free) | {MAKER['name']}", MAKER["description"],
+                body, f"/{MAKER['slug']}/", head, "sashiko")
 
 
 def simple_page(slug, title, description, inner):
@@ -334,6 +378,7 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
   </div>
 </section>
 <section class="wrap">
+  {maker_banner() if key == "sashiko" else ""}
   {inner}
   {ad_slot('home')}
 </section>
@@ -367,6 +412,8 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
         sec_items = by_sec[sec_of(d)]
         write(f"{d['slug']}/index.html", design_page(d, sec_items, sec_items.index(d)))
 
+    write(f"{MAKER['slug']}/index.html", maker_page(by_sec["sashiko"]))
+
     nf = ('<section class="wrap post prose" style="text-align:center"><h1>Page not found</h1>'
           '<p>Sorry, this page does not exist or was moved.</p><p><a class="btn" href="/clay/">Clay designs</a> <a class="btn btn-sashiko" href="/sashiko/">Sashiko designs</a></p></section>')
     write("404.html", page(f"Page not found | {SITE['name']}", "Page not found.", nf, "/404.html"))
@@ -374,7 +421,7 @@ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
     for slug, (title, desc, inner) in PAGES.items():
         write(f"{slug}/index.html", simple_page(slug, title, desc, inner))
 
-    urls = ["/"] + [f"/{k}/" for k in SECTIONS] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
+    urls = ["/"] + [f"/{k}/" for k in SECTIONS] + [f"/{MAKER['slug']}/"] + [f"/{d['slug']}/" for d in designs] + [f"/{s}/" for s in PAGES]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sitemap)
@@ -402,6 +449,7 @@ PAGES = {
 <h2>Information we collect</h2>
 <p>We do not ask you to create an account or share personal information to use this site. If you email us, we receive your email address and message and use them only to reply.</p>
 <p>Like most websites, our hosting provider may automatically log basic technical information such as your IP address, browser type, and pages visited.</p>
+<p>If you save a design in our sashiko pattern maker, it is stored only in your own browser. We do not receive it, and you can delete it there at any time.</p>
 <h2>Cookies and advertising</h2>
 <p>We use Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
 <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
