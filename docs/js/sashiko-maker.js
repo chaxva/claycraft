@@ -17,6 +17,7 @@
   var DEF = { m: 'lib', p: 'asanoha', u: 'in', w: 203.2, h: 203.2, b: 12.7, s: 12.7, r: 50.8, g: 6, st: 4.5, gp: 2.5, tk: 1, vc: '110', hc: '110', n: 8, segs: starter('flower'), off: 0, whole: 1, str: 1, sk: 20, al: 20, paper: 'letter', c: '#34507a', t: '#ffffff' };
   var LIM = { w: [20, 1200], h: [20, 1200], b: [0, 300], s: [0, 100], r: [8, 160], g: [3, 15], st: [2, 10], gp: [1, 6], tk: [0.4, 2], n: [4, 12], off: [0, 1], whole: [0, 1], str: [1, 2], sk: [5, 500], al: [0, 100] };
   var usMetric = !/^en-US$|^en$/i.test(navigator.language || 'en-US');
+  try { var lastUnit = localStorage.getItem('hm-sashiko-unit'); if (lastUnit) usMetric = lastUnit === 'cm'; } catch (e) { /* storage is off */ }
   if (usMetric) { DEF.u = 'cm'; DEF.paper = 'a4'; DEF.w = DEF.h = 200; DEF.b = DEF.s = 10; DEF.r = 50; }
 
   var S = Object.assign({}, DEF), B = null, view = 'fit', cat = 'All', sel = -1, undo = [], redo = [], geo = null;
@@ -68,7 +69,7 @@
   function show(mm) { return S.u === 'in' ? +(mm / 25.4).toFixed(2) : +(mm / 10).toFixed(1); }
   function toMM(v) { return S.u === 'in' ? v * 25.4 : v * 10; }
   function dims(a, b) { return show(a) + ' × ' + show(b) + ' ' + S.u; }
-  function small(mm) { return S.u === 'in' ? show(mm) + ' in' : +mm.toFixed(1) + ' mm'; }
+  function other(a, b) { return S.u === 'in' ? (a / 10).toFixed(1) + ' × ' + (b / 10).toFixed(1) + ' cm' : (a / 25.4).toFixed(1) + ' × ' + (b / 25.4).toFixed(1) + ' in'; }
 
   /* ---------- drawing ---------- */
   function stitches(g, k) {
@@ -140,11 +141,11 @@
     $('r-thread').textContent = S.u === 'in' ? num(yd) + ' yd' : num(m) + ' m';
     $('r-skein').textContent = (S.u === 'in' ? num(m) + ' m' : num(yd) + ' yd') + ', ' + n + (n === 1 ? ' skein' : ' skeins') + ' of ' + S.sk + ' m';
     $('r-cut').textContent = dims(S.w + 2 * S.s, S.h + 2 * S.s);
-    $('r-cut2').textContent = 'per layer, seams included';
+    $('r-cut2').textContent = other(S.w + 2 * S.s, S.h + 2 * S.s) + ', with seams';
     $('r-area').textContent = dims(B.W, B.H);
-    $('r-rep').textContent = S.m === 'hito' ? B.nx + ' × ' + B.ny + ' squares' : +B.nx.toFixed(1) + ' × ' + +B.ny.toFixed(1) + ' repeats';
+    $('r-rep').textContent = other(B.W, B.H) + ', ' + (S.m === 'hito' ? B.nx + ' × ' + B.ny + ' squares' : +B.nx.toFixed(1) + ' × ' + +B.ny.toFixed(1) + ' repeats');
     $('r-st').textContent = B.st.length.toLocaleString('en-US');
-    $('r-spi').textContent = 'about ' + (25.4 / (S.m === 'hito' ? 2 * S.g : S.st + S.gp)).toFixed(1) + ' per inch';
+    $('r-spi').textContent = 'about ' + ((S.u === 'in' ? 25.4 : 10) / (S.m === 'hito' ? 2 * S.g : S.st + S.gp)).toFixed(1) + (S.u === 'in' ? ' per inch' : ' per cm');
     var L = C.pages(B.W, B.H, S.paper), c = L.cols * L.rows;
     $('mk-pages').textContent = c === 1 ? 'Fits on 1 page. Print at 100%.' : c + ' pages (' + L.cols + ' across, ' + L.rows + ' down). Print at 100% and tape together.';
     ['mk-pdf', 'mk-svg', 'mk-png'].forEach(function (id) { $(id).disabled = !B.st.length; });
@@ -162,8 +163,9 @@
     all('[data-mm]').forEach(function (i) { if (document.activeElement !== i) i.value = show(S[i.dataset.mm]); i.step = S.u === 'in' ? 0.25 : 0.5; });
     var r = document.querySelector('[data-range="r"]'), min = S.m === 'lib' ? C.PATTERNS[S.p].min : 15, st = S.u === 'in' ? 3.175 : 1;
     r.step = st; r.min = Math.ceil(min / st - 1e-6) * st; r.max = S.u === 'in' ? 127 : 125;
+    all('[data-u]').forEach(function (i) { i.textContent = '(' + S.u + ')'; });
     all('[data-range]').forEach(function (i) { i.value = S[i.dataset.range]; });
-    $('o-r').textContent = small(S.r);
+    $('o-r').textContent = S.u === 'in' ? show(S.r) + ' in (' + (S.r / 10).toFixed(1) + ' cm)' : (S.r / 10).toFixed(1) + ' cm (' + (S.r / 25.4).toFixed(2) + ' in)';
     ['g', 'st', 'gp', 'tk'].forEach(function (k) { $('o-' + k).textContent = +S[k].toFixed(1) + ' mm' + (S.u === 'in' && k !== 'tk' ? ' (' + (S[k] / 25.4).toFixed(2) + ' in)' : ''); });
     all('[data-sel]').forEach(function (i) { i.value = String(S[i.dataset.sel]); });
     all('[data-bool]').forEach(function (i) { i.checked = !!S[i.dataset.bool]; });
@@ -339,9 +341,9 @@
   all('[data-unit]').forEach(function (b) {
     b.onclick = function () {
       if (S.u === b.dataset.unit) return;
-      S.u = b.dataset.unit; S.paper = S.u === 'in' ? 'letter' : 'a4';
-      ['w', 'h', 'b', 's'].forEach(function (k) { S[k] = S.u === 'in' ? Math.round(S[k] / 6.35) * 6.35 : Math.round(S[k] / 5) * 5; });
-      S.r = unit(S.r, S.u); sync();
+      S.u = b.dataset.unit; try { localStorage.setItem('hm-sashiko-unit', S.u); } catch (e) { /* storage is off */ }
+      S.paper = S.u === 'in' ? 'letter' : 'a4';
+      sync();   // lengths stay in mm, so switching back and forth never changes the design
     };
   });
   all('[data-mm]').forEach(function (i) {

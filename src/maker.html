@@ -16,6 +16,10 @@
           <button type="button" data-view="close" aria-pressed="false">Close-up</button>
         </div>
         <span id="mk-name"></span>
+        <div class="mk-seg" role="group" aria-label="Units">
+          <button type="button" data-unit="in">inch</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
       </div>
       <canvas id="mk-canvas" role="img" aria-label="Pattern preview"></canvas>
       <p id="mk-msg" class="mk-msg" role="status"></p>
@@ -79,10 +83,10 @@
       </div>
       <div class="mk-chips" id="mk-sizes" role="group" aria-label="Common sizes"></div>
       <div class="mk-two">
-        <label class="mk-field">Finished width<input type="number" data-mm="w" min="0" inputmode="decimal"></label>
-        <label class="mk-field">Finished height<input type="number" data-mm="h" min="0" inputmode="decimal"></label>
-        <label class="mk-field">Plain border<input type="number" data-mm="b" min="0" inputmode="decimal"></label>
-        <label class="mk-field">Seam allowance<input type="number" data-mm="s" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Finished width <i data-u></i><input type="number" data-mm="w" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Finished height <i data-u></i><input type="number" data-mm="h" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Plain border <i data-u></i><input type="number" data-mm="b" min="0" inputmode="decimal"></label>
+        <label class="mk-field">Seam allowance <i data-u></i><input type="number" data-mm="s" min="0" inputmode="decimal"></label>
       </div>
       <label class="mk-field" data-not="hito">Pattern repeat <output id="o-r"></output><input type="range" data-range="r" min="8" max="120"></label>
       <label class="mk-field" data-only="hito">Grid square (one stitch) <output id="o-g"></output><input type="range" data-range="g" min="3" max="15" step="0.5"></label>
