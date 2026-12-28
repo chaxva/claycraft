@@ -14,13 +14,14 @@
     return sym([[4, 4, 4, 0, 1], [4, 4, 4, 0, -1], [2, 2, 0, 0, 0]], 'rot', 8);
   }
 
-  var DEF = { m: 'lib', p: 'asanoha', u: 'in', w: 203.2, h: 203.2, b: 12.7, s: 12.7, r: 50.8, g: 6, st: 4.5, gp: 2.5, tk: 1, vc: '110', hc: '110', n: 8, segs: starter('flower'), off: 0, whole: 1, str: 1, sk: 20, al: 20, paper: 'letter', c: '#34507a', t: '#ffffff' };
-  var LIM = { w: [20, 1200], h: [20, 1200], b: [0, 300], s: [0, 100], r: [8, 160], g: [3, 15], st: [2, 10], gp: [1, 6], tk: [0.4, 2], n: [4, 12], off: [0, 1], whole: [0, 1], str: [1, 2], sk: [5, 500], al: [0, 100] };
+  var DEF = { m: 'lib', p: 'asanoha', u: 'in', w: 203.2, h: 203.2, b: 12.7, s: 12.7, r: 50.8, g: 6, st: 4.5, gp: 2.5, tk: 1, vc: '110', hc: '110', n: 8, segs: starter('flower'), off: 0, whole: 1, str: 1, sk: 20, al: 20, paper: 'letter', c: '#34507a', nt: 1, t: '#ffffff', t2: '#d9a441', t3: '#e2a6a1', ca: 'part' };
+  var TK = ['t', 't2', 't3'];
+  var LIM = { nt: [1, 3], w: [20, 1200], h: [20, 1200], b: [0, 300], s: [0, 100], r: [8, 160], g: [3, 15], st: [2, 10], gp: [1, 6], tk: [0.4, 2], n: [4, 12], off: [0, 1], whole: [0, 1], str: [1, 2], sk: [5, 500], al: [0, 100] };
   var usMetric = !/^en-US$|^en$/i.test(navigator.language || 'en-US');
   try { var lastUnit = localStorage.getItem('hm-sashiko-unit'); if (lastUnit) usMetric = lastUnit === 'cm'; } catch (e) { /* storage is off */ }
   if (usMetric) { DEF.u = 'cm'; DEF.paper = 'a4'; DEF.w = DEF.h = 200; DEF.b = DEF.s = 10; DEF.r = 50; }
 
-  var S = Object.assign({}, DEF), B = null, view = 'fit', cat = 'All', sel = -1, undo = [], redo = [], geo = null;
+  var S = Object.assign({}, DEF), B = null, view = 'fit', cat = 'All', sel = -1, pen = 0, undo = [], redo = [], geo = null;
 
   /* ---------- state <-> link ---------- */
   function clean(o) {                  // values may come from a shared link, so check every one
@@ -29,17 +30,18 @@
       var v = parseFloat(o[k]);
       if (isFinite(v)) s[k] = Math.min(LIM[k][1], Math.max(LIM[k][0], v));
     });
-    s.n = Math.round(s.n / 2) * 2; s.off = Math.round(s.off); s.whole = Math.round(s.whole); s.str = Math.round(s.str);
+    s.n = Math.round(s.n / 2) * 2; s.off = Math.round(s.off); s.whole = Math.round(s.whole); s.str = Math.round(s.str); s.nt = Math.round(s.nt);
+    if (/^(part|row|col|diag)$/.test(o.ca)) s.ca = o.ca;
     if (/^(lib|hito|draw)$/.test(o.m)) s.m = o.m;
     if (Object.prototype.hasOwnProperty.call(C.PATTERNS, o.p)) s.p = o.p;
     if (/^(in|cm)$/.test(o.u)) s.u = o.u;
     if (/^(a4|letter)$/.test(o.paper)) s.paper = o.paper;
-    ['c', 't'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(o[k])) s[k] = o[k]; });
+    ['c'].concat(TK).forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(o[k])) s[k] = o[k]; });
     ['vc', 'hc'].forEach(function (k) { if (typeof o[k] === 'string') s[k] = o[k].slice(0, 40); });
     if (typeof o.segs === 'string') {
       s.segs = o.segs.split('_').slice(0, 400).map(function (q) { return q.split('.').map(Number); }).filter(function (q) {
-        return q.length === 5 && q.every(function (v, i) { return Number.isInteger(v) && (i === 4 ? Math.abs(v - 1) <= 1 : v >= 0 && v <= s.n); }) && (q[0] !== q[2] || q[1] !== q[3]);
-      }).map(function (q) { return [q[0], q[1], q[2], q[3], q[4] - 1]; });
+        return (q.length === 5 || q.length === 6) && q.every(function (v, i) { return Number.isInteger(v) && (i === 5 ? v >= 0 && v < 3 : i === 4 ? Math.abs(v - 1) <= 1 : v >= 0 && v <= s.n); }) && (q[0] !== q[2] || q[1] !== q[3]);
+      }).map(function (q) { return [q[0], q[1], q[2], q[3], q[4] - 1, q[5] || 0]; });
     }
     var P = C.PATTERNS[s.p];
     if (s.m === 'lib') { if (o.r === undefined) s.r = unit(P.r, s.u); s.r = Math.max(P.min, s.r); }
@@ -47,10 +49,11 @@
   }
   function encode() {
     var q = new URLSearchParams(), skip = { lib: ['vc', 'hc', 'g', 'n', 'segs', 'off'], hito: ['p', 'r', 'st', 'gp', 'n', 'segs', 'off', 'whole'], draw: ['p', 'vc', 'hc', 'g'] }[S.m];
+    if (S.nt < 2) skip = skip.concat(['nt', 'ca', 't2', 't3']); else if (S.nt < 3) skip = skip.concat('t3');
     Object.keys(DEF).forEach(function (k) {
       if (skip.indexOf(k) > -1) return;
       var v = S[k];
-      if (k === 'segs') v = v.map(function (a) { return a.slice(0, 4).concat(a[4] + 1).join('.'); }).join('_');
+      if (k === 'segs') v = v.map(function (a) { return a.slice(0, 4).concat(a[4] + 1, S.nt > 1 && a[5] ? a[5] : []).join('.'); }).join('_');
       else if (typeof v === 'number') v = +v.toFixed(2);
       q.set(k, v);
     });
@@ -72,9 +75,9 @@
   function other(a, b) { return S.u === 'in' ? (a / 10).toFixed(1) + ' × ' + (b / 10).toFixed(1) + ' cm' : (a / 25.4).toFixed(1) + ' × ' + (b / 25.4).toFixed(1) + ' in'; }
 
   /* ---------- drawing ---------- */
-  function stitches(g, k) {
+  function stitches(g, k, c) {         // c = thread index, or undefined for all
     g.beginPath();
-    B.st.forEach(function (p) { g.moveTo(p[0] * k, p[1] * k); for (var i = 2; i < p.length; i += 2) g.lineTo(p[i] * k, p[i + 1] * k); });
+    B.st.forEach(function (p) { if (c !== undefined && p.c !== c) return; g.moveTo(p[0] * k, p[1] * k); for (var i = 2; i < p.length; i += 2) g.lineTo(p[i] * k, p[i + 1] * k); });
     g.stroke();
   }
   function paint(cv, cssW, cssH, dpr, mode) {
@@ -100,7 +103,7 @@
     if (mode !== 'fit' || k > 1.6) {
       g.save(); g.translate(0, Math.max(0.6, S.tk * k * 0.25)); g.strokeStyle = 'rgba(0,0,0,.22)'; stitches(g, k); g.restore();
     }
-    g.strokeStyle = S.t; stitches(g, k);
+    for (var c = 0; c < S.nt; c++) { g.strokeStyle = S[TK[c]]; stitches(g, k, c); }
     g.restore();
     geo = { x: x + B.ox * k, y: y + B.oy * k, k: k };
     if (mode === 'fit' && S.m === 'hito' && B.step * k > 4) {
@@ -123,7 +126,7 @@
     var cv = $('mk-canvas'), msg = '';
     B = C.build(S);
     var bad = B.dense;
-    if (bad) { msg = 'That is too many tiny motifs for one piece. Make the repeat bigger or the piece smaller.'; B = { W: S.w, H: S.h, ox: 0, oy: 0, nx: 0, ny: 0, st: [], len: 0, step: null }; }
+    if (bad) { msg = 'That is too many tiny motifs for one piece. Make the repeat bigger or the piece smaller.'; B = { W: S.w, H: S.h, ox: 0, oy: 0, nx: 0, ny: 0, st: [], len: 0, lens: [0, 0, 0], step: null }; }
     else if (2 * S.b >= Math.min(S.w, S.h) - 5) msg = 'The plain border is wider than the piece. Make it smaller.';
     else if (S.m === 'draw' && !S.segs.length) msg = 'Your repeat is empty. Draw a line in the grid to begin.';
     else if (S.m !== 'hito' && S.whole && (B.nx !== Math.floor(B.nx) || B.ny !== Math.floor(B.ny))) msg = 'One full repeat does not fit, so the motif is cut off. Try a smaller repeat.';
@@ -136,10 +139,18 @@
     $('mk-name').textContent = title();
     cv.setAttribute('aria-label', 'Preview: ' + title() + ', ' + dims(S.w, S.h));
 
-    var m = B.len / 1000 * S.str * (1 + S.al / 100), yd = m * 1.09361, n = Math.ceil(m / S.sk - 1e-9);
+    var use = function (len) { return len / 1000 * S.str * (1 + S.al / 100); }, m = use(B.len), yd = m * 1.09361;
+    var each = B.lens.slice(0, S.nt).map(use), skeins = function (v) { return Math.ceil(v / S.sk - 1e-9); }, n = each.reduce(function (a, v) { return a + skeins(v); }, 0);
     var num = function (v) { return v < 10 ? v.toFixed(1) : String(Math.ceil(v)); };
     $('r-thread').textContent = S.u === 'in' ? num(yd) + ' yd' : num(m) + ' m';
     $('r-skein').textContent = (S.u === 'in' ? num(m) + ' m' : num(yd) + ' yd') + ', ' + n + (n === 1 ? ' skein' : ' skeins') + ' of ' + S.sk + ' m';
+    var box = $('r-threads'); box.textContent = '';
+    if (S.nt > 1) each.forEach(function (v, i) {
+      var row = document.createElement('div'), dot = document.createElement('i');
+      dot.style.background = S[TK[i]]; row.appendChild(dot);
+      row.appendChild(document.createTextNode('Thread ' + (i + 1) + ': ' + (S.u === 'in' ? num(v * 1.09361) + ' yd' : num(v) + ' m') + ', ' + skeins(v) + (skeins(v) === 1 ? ' skein' : ' skeins')));
+      box.appendChild(row);
+    });
     $('r-cut').textContent = dims(S.w + 2 * S.s, S.h + 2 * S.s);
     $('r-cut2').textContent = other(S.w + 2 * S.s, S.h + 2 * S.s) + ', with seams';
     $('r-area').textContent = dims(B.W, B.H);
@@ -174,12 +185,36 @@
     $('mk-vc').textContent = C.bits(S.vc); $('mk-hc').textContent = C.bits(S.hc);
     press(all('#mk-lib button'), function (b) { return b.dataset.p === S.p; });
     press(all('#mk-cloth button'), function (b) { return b.dataset.v === S.c; });
-    press(all('#mk-thread button'), function (b) { return b.dataset.v === S.t; });
+    TK.forEach(function (k, i) { press(all('#mk-thread' + (i ? i + 1 : '') + ' button'), function (b) { return b.dataset.v === S[k]; }); });
+    press(all('[data-nt]'), function (b) { return +b.dataset.nt === S.nt; });
+    all('[data-thread]').forEach(function (d) { d.hidden = +d.dataset.thread > S.nt; });
+    threadLayout();
     press(all('#mk-hito button'), function (b) { return b.dataset.v === S.vc && b.dataset.h === S.hc; });
     press(all('#mk-sizes button'), function (b) { var z = SIZES[b.dataset.i][S.u === 'in' ? 1 : 2]; return Math.abs(toMM(z[0]) - S.w) < 0.5 && Math.abs(toMM(z[1]) - S.h) < 0.5; });
     pad(); render();
   }
   function set(k, v) { S[k] = v; sync(); }
+
+  function threadLayout() {
+    var ways = C.layouts(S), way = ways.indexOf(S.ca) > -1 ? S.ca : ways[0], box = $('mk-ca');
+    var names = { part: { lib: 'Different parts of the motif', hito: 'Vertical and horizontal lines', draw: 'Line by line, as I draw' }[S.m], row: S.m === 'hito' ? 'Every line in turn' : 'Rows', col: 'Columns', diag: 'Diagonal' };
+    $('mk-layout').hidden = S.nt < 2;
+    box.textContent = '';
+    ways.forEach(function (w) { var o = document.createElement('option'); o.value = w; o.textContent = names[w]; box.appendChild(o); });
+    if (way) box.value = way;
+    pen = Math.min(pen, S.nt - 1);
+    var pens = $('mk-pen'); pens.hidden = S.nt < 2 || way !== 'part'; pens.textContent = '';
+    for (var i = 0; i < S.nt; i++) (function (i) {
+      var on = sel > -1 ? (S.segs[sel][5] || 0) % S.nt === i : pen === i, dot = document.createElement('i');
+      var b = button(' Thread ' + (i + 1), 'mk-chip' + (on ? ' on' : ''), {}, function () {
+        pen = i;
+        if (sel > -1) { var k = sel; edit(S.segs.map(function (s, n) { return n === k ? s.slice(0, 5).concat(i) : s; })); sel = k; }
+        sync();
+      });
+      b.setAttribute('aria-pressed', on);
+      dot.style.background = S[TK[i]]; b.insertBefore(dot, b.firstChild); pens.appendChild(b);
+    })(i);
+  }
 
   function button(text, cls, data, click) {
     var b = document.createElement('button');
@@ -200,15 +235,15 @@
   /* ---------- drawing pad ---------- */
   function sym(list, how, n) {
     var out = list.slice();
-    var lr = function (s) { return [n - s[0], s[1], n - s[2], s[3], -s[4]]; }, ud = function (s) { return [s[0], n - s[1], s[2], n - s[3], -s[4]]; };
+    var lr = function (s) { return [n - s[0], s[1], n - s[2], s[3], -s[4], s[5]]; }, ud = function (s) { return [s[0], n - s[1], s[2], n - s[3], -s[4], s[5]]; };
     if (how === 'lr') out = out.concat(list.map(lr));
     if (how === 'four') { out = out.concat(list.map(lr)); out = out.concat(out.map(ud)); }
     if (how === 'rot') { var a = list; for (var i = 0; i < 3; i++) { a = a.map(function (s) { return rot(s, n); }); out = out.concat(a); } }
     return dedupe(out);
   }
-  function rot(s, n) { return [n - s[1], s[0], n - s[3], s[2], s[4]]; }
+  function rot(s, n) { return [n - s[1], s[0], n - s[3], s[2], s[4], s[5]]; }
   function id(s) { var a = s[0] + ',' + s[1], b = s[2] + ',' + s[3]; return a < b ? a + '|' + b + '|' + s[4] : b + '|' + a + '|' + (-s[4] || 0); }
-  function dedupe(l) { var seen = {}; return l.map(function (s) { s[4] = s[4] || 0; return s; }).filter(function (s) { var k = id(s); return seen[k] ? false : (seen[k] = 1); }); }
+  function dedupe(l) { var seen = {}; return l.map(function (s) { s[4] = s[4] || 0; s[5] = s[5] || 0; return s; }).filter(function (s) { var k = id(s); return seen[k] ? false : (seen[k] = 1); }); }
   function edit(next) { undo.push(S.segs); if (undo.length > 100) undo.shift(); redo = []; S.segs = dedupe(next).slice(0, 400); sel = -1; }
 
   var NS = 'http://www.w3.org/2000/svg', drag = null;
@@ -225,7 +260,7 @@
     for (i = 0; i <= n; i++) {
       p.appendChild(el('path', { d: 'M' + i + ' 0V' + n + 'M0 ' + i + 'H' + n, stroke: S.t, 'stroke-opacity': i % (n / 2) ? 0.16 : 0.38, 'stroke-width': 0.03 }));
     }
-    S.segs.forEach(function (s, k) { p.appendChild(el('path', { d: path(s), fill: 'none', stroke: k === sel ? '#f0a93c' : S.t, 'stroke-width': k === sel ? 0.24 : 0.16, 'stroke-linecap': 'round' })); });
+    S.segs.forEach(function (s, k) { p.appendChild(el('path', { d: path(s), fill: 'none', stroke: k === sel ? '#ff7a1a' : S[TK[C.layouts(S)[0] === 'part' && $('mk-ca').value === 'part' ? (s[5] || 0) % S.nt : 0]], 'stroke-width': k === sel ? 0.24 : 0.16, 'stroke-linecap': 'round' })); });
     for (i = 0; i <= n; i++) for (j = 0; j <= n; j++) p.appendChild(el('circle', { cx: i, cy: j, r: 0.07, fill: S.t, 'fill-opacity': 0.55 }));
     if (drag && (drag.x !== drag.a || drag.y !== drag.b)) p.appendChild(el('path', { d: path([drag.a, drag.b, drag.x, drag.y, 0]), stroke: '#f0a93c', 'stroke-width': 0.18, 'stroke-linecap': 'round' }));
     all('[data-act]').forEach(function (b) {
@@ -256,7 +291,7 @@
     if (!drag) return;
     var d = drag; drag = null;
     if (d.a === d.x && d.b === d.y) sel = pick(where(e));
-    else edit(S.segs.concat(sym([[d.a, d.b, d.x, d.y, 0]], $('mk-sym').value, S.n)));
+    else edit(S.segs.concat(sym([[d.a, d.b, d.x, d.y, 0, pen]], $('mk-sym').value, S.n)));
     sync();
   });
   P.addEventListener('pointercancel', function () { drag = null; pad(); });
@@ -323,7 +358,7 @@
   $('mk-pdf').onclick = function () {
     save(C.pdf(S, {
       title: title() + ' | HyggeMakers ' + NAME, solid: !!$('mk-solid').value, mirror: $('mk-mirror').checked, grid: S.m !== 'lib' && $('mk-grid').checked, inch: S.u === 'in',
-      info: ('Finished ' + dims(S.w, S.h) + ', cut ' + $('r-cut').textContent + ', thread about ' + $('r-thread').textContent).replace(/×/g, 'x')
+      info: ('Finished ' + dims(S.w, S.h) + ', cut ' + $('r-cut').textContent + ', thread about ' + $('r-thread').textContent + (S.nt > 1 ? '. Thread 1 = black, 2 = red' + (S.nt > 2 ? ', 3 = blue' : '') : '')).replace(/×/g, 'x')
     }), 'application/pdf', 'pdf');
     flash(this, 'PDF ready');
   };
@@ -355,10 +390,12 @@
   all('[data-sel]').forEach(function (i) {
     i.onchange = function () {
       var k = i.dataset.sel, v = k === 'paper' ? i.value : parseFloat(i.value);
-      if (k === 'n' && S.segs.length) { var f = v / S.n; edit(S.segs.map(function (s) { return [Math.round(s[0] * f), Math.round(s[1] * f), Math.round(s[2] * f), Math.round(s[3] * f), s[4]]; }).filter(function (s) { return s[0] !== s[2] || s[1] !== s[3]; })); undo = []; }
+      if (k === 'n' && S.segs.length) { var f = v / S.n; edit(S.segs.map(function (s) { return [Math.round(s[0] * f), Math.round(s[1] * f), Math.round(s[2] * f), Math.round(s[3] * f), s[4], s[5]]; }).filter(function (s) { return s[0] !== s[2] || s[1] !== s[3]; })); undo = []; }
       set(k, v);
     };
   });
+  all('[data-nt]').forEach(function (b) { b.onclick = function () { set('nt', +b.dataset.nt); }; });
+  $('mk-ca').onchange = function () { set('ca', this.value); };
   all('[data-bool]').forEach(function (i) { i.onchange = function () { set(i.dataset.bool, i.checked ? 1 : 0); }; });
   all('[data-text]').forEach(function (i) { i.oninput = function () { set(i.dataset.text, i.value); }; });
   all('[data-color]').forEach(function (i) { i.oninput = function () { set(i.dataset.color, i.value); }; });
@@ -391,7 +428,7 @@
   });
   C.HITO.forEach(function (h) { $('mk-hito').appendChild(button(h.name, 'mk-chip', { v: h.v, h: h.h }, function () { S.vc = h.v; S.hc = h.h; sync(); })); });
   SIZES.forEach(function (z, i) { $('mk-sizes').appendChild(button(z[0], 'mk-chip', { i: i }, function () { var q = z[S.u === 'in' ? 1 : 2]; S.w = toMM(q[0]); S.h = toMM(q[1]); sync(); })); });
-  [['mk-cloth', CLOTH, 'c'], ['mk-thread', THREAD, 't']].forEach(function (q) {
+  [['mk-cloth', CLOTH, 'c'], ['mk-thread', THREAD, 't'], ['mk-thread2', THREAD, 't2'], ['mk-thread3', THREAD, 't3']].forEach(function (q) {
     q[1].forEach(function (c) { var b = button('', 'mk-sw', { v: c[1] }, function () { set(q[2], c[1]); }); b.style.background = c[1]; b.title = c[0]; b.setAttribute('aria-label', c[0]); $(q[0]).appendChild(b); });
   });
 

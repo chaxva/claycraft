@@ -61,11 +61,14 @@
 .mk-check input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--indigo); flex: none; }
 .mk-pad { display: block; width: 100%; max-width: 420px; margin: 0 auto; touch-action: none; cursor: crosshair; user-select: none; }
 .mk-colors { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-weight: 700; font-size: .92rem; }
-.mk-colors > span { width: 54px; flex: none; }
+.mk-colors > span { width: 66px; flex: none; }
 .mk-colors > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .mk-sw { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(60, 40, 30, .28); padding: 0; }
 .mk-sw.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--indigo); }
 .mk-colors input[type=color] { width: 40px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; flex: none; }
+#r-threads div { font-size: .88rem; font-weight: 700; display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+#r-threads i, .mk-pen i { flex: none; display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); vertical-align: -1px; }
+.mk-pen i { border-color: rgba(60, 40, 30, .35); }
 .mk-main { width: 100%; border: 0; margin-top: 8px; font-size: 1.05rem !important; }
 .mk-save { display: flex; gap: 8px; margin-top: 14px; }
 .mk-save input { margin: 0; flex: 1; }
