@@ -1,5 +1,85 @@
 [
  {
+  "slug": "visible-mending-knitwear-darning",
+  "section": "sashiko",
+  "title": "Visible Mending on Knitwear: Simple Darning to Save Your Favorite Sweater",
+  "category": "Visible Mending",
+  "date": "2026-12-28",
+  "image": "visible-mending-knitwear-darning.jpg",
+  "image_full": true,
+  "image_alt": "Before and after of a grey knit sweater: a small moth hole with loose yarn, then colorful woven darns in blue, green, yellow, teal, navy and red covering the holes",
+  "summary": "Moth holes in a sweater are easy to fix with simple woven darning. Learn the basic darn, how to reinforce worn yarn from the back, how to stitch around larger damage, how to weave a little pattern, and how to cover several holes at once.",
+  "difficulty": "Beginner",
+  "time": "1 to 3 hours",
+  "drying": "",
+  "cost": "Under $5",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "1 to 3 hours"
+   ],
+   [
+    "Method",
+    "Woven darning"
+   ],
+   [
+    "Cost",
+    "Under $5"
+   ]
+  ],
+  "intro": [
+   "Darning is one of the oldest mending techniques. You lay threads across a hole in one direction, then weave through them in the other, creating a small new piece of fabric that stays stretchy like the knit around it. In bright colors it turns a moth hole into a little decoration.",
+   "The video tutorial by The Green Wrapper on YouTube mends a moth-eaten wool jumper using ideas from old mending books, and tries several variations along the way. The photo here is an illustration of the before and after."
+  ],
+  "materials": [
+   "The sweater or other knit item to mend",
+   "Wool thread or yarn close in material and thickness to your knit (thrifted yarn is perfect)",
+   "A darning needle or any long needle with a large eye",
+   "A darning egg or mushroom, or a glass jar or round tin",
+   "An elastic band to hold the knit on the jar",
+   "Scissors"
+  ],
+  "details": [
+   "Choose thread that matches the thickness and fiber of the knit, so the darn behaves like the rest of the sweater.",
+   "Stretch the damaged area over a jar or tin and hold it with an elastic band. A tin that stands up on its own frees both hands.",
+   "Cover an area a little larger than the hole, so the darn anchors into healthy stitches.",
+   "Do not knot the thread. Start a short distance away and leave a tail, then weave the ends in at the end.",
+   "First lay vertical threads, picking up one strand of yarn at the top and bottom each time. Then weave horizontally, going under and over and alternating each row. Tighten the weave now and then.",
+   "If the yarn around the hole is falling apart, add small running stitches from the inside, like sashiko, to reinforce it.",
+   "For bigger damage, stitch around the hole vertically and horizontally first, then weave over the hole itself.",
+   "For a simple pattern, go under and over two threads at a time and shift the pattern by one thread every two rows.",
+   "Holes close together can be covered with one larger darn."
+  ],
+  "steps": [
+   "Gather wool thread, a darning needle, a jar or tin and an elastic band (from 3:07 in the video).",
+   "Basic darn: lay vertical threads over the hole, then weave horizontally under and over (4:38).",
+   "Reinforce weak yarn by stitching on the inside of the darned area (8:41).",
+   "For larger damage, stitch around the hole in both directions before weaving (10:00).",
+   "Try a woven pattern by going under and over two threads and shifting every two rows (13:10).",
+   "Cover several nearby holes at once with one larger darn (16:05), then compare the results (19:00)."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=pfaag52L6W0",
+  "tutorial_label": "Watch the sweater darning tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "Is darning better than a patch on knitwear?",
+    "Darning keeps the area stretchy, while a fabric patch can make the knit stiff and stop it from stretching."
+   ],
+   [
+    "Do I need a darning mushroom?",
+    "No. A glass jar or a round tin works well; hold the knit on it with an elastic band."
+   ],
+   [
+    "Should I knot the thread?",
+    "No. Start a short distance from the hole with a loose tail and weave the ends in when you finish."
+   ]
+  ]
+ },
+ {
   "slug": "visible-mending-worn-out-cuffs",
   "section": "sashiko",
   "title": "Visible Mending: How to Repair Worn-Out Ribbed Cuffs by Hand",
