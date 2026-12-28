@@ -67,7 +67,7 @@ CSS_VER = hashlib.md5((ROOT / "docs" / "css" / "style.css").read_bytes()).hexdig
 
 # Sashiko pattern maker (interactive tool). Change the name here and rebuild; the address stays the same.
 MAKER = {
-    "name": "SashiGrid",
+    "name": "Sashiko Pattern Maker",
     "slug": "sashiko-pattern-maker",
     "description": "Free sashiko pattern maker and thread calculator. Choose a traditional pattern, make hitomezashi from a name, "
                    "or draw your own, then print it full size.",
@@ -309,7 +309,7 @@ def maker_banner(design=None):
     text = ("Set your own size, see how much thread you need, and print this pattern full size."
             if design and design.get("maker") else
             "Pick or draw a sashiko pattern, set your size, see how much thread you need, and print it full size.")
-    return (f'<a class="maker-banner" href="{e(link)}"><span><b>{MAKER["name"]}: free sashiko pattern maker</b>'
+    return (f'<a class="maker-banner" href="{e(link)}"><span><b>Free {MAKER["name"]}</b>'
             f'<span>{text}</span></span><span class="go">Open the tool &rarr;</span></a>')
 
 
@@ -326,7 +326,7 @@ def maker_page(sashiko):
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     head = (f'<link rel="stylesheet" href="{asset("css/maker.css")}">\n'
             f'<script type="application/ld+json">{json.dumps(schema)}</script>')
-    return page(f"Sashiko Pattern Maker & Thread Calculator (Free) | {MAKER['name']}", MAKER["description"],
+    return page(f"{MAKER['name']} & Thread Calculator (Free) | {SITE['name']}", MAKER["description"],
                 body, f"/{MAKER['slug']}/", head, "sashiko")
 
 
