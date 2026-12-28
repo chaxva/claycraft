@@ -320,7 +320,7 @@
   }
   $('mk-pdf').onclick = function () {
     save(C.pdf(S, {
-      title: title() + ' | ' + NAME, solid: !!$('mk-solid').value, mirror: $('mk-mirror').checked, grid: S.m !== 'lib' && $('mk-grid').checked, inch: S.u === 'in',
+      title: title() + ' | HyggeMakers ' + NAME, solid: !!$('mk-solid').value, mirror: $('mk-mirror').checked, grid: S.m !== 'lib' && $('mk-grid').checked, inch: S.u === 'in',
       info: ('Finished ' + dims(S.w, S.h) + ', cut ' + $('r-cut').textContent + ', thread about ' + $('r-thread').textContent).replace(/×/g, 'x')
     }), 'application/pdf', 'pdf');
     flash(this, 'PDF ready');
