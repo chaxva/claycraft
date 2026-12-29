@@ -1,5 +1,157 @@
 [
  {
+  "slug": "sashiko-fundo-tsunagi-pattern",
+  "section": "sashiko",
+  "title": "Fundo Tsunagi Sashiko Pattern for Beginners: How to Draw and Stitch It",
+  "category": "Sashiko Patterns",
+  "date": "2026-12-29",
+  "image": "sashiko-fundo-tsunagi-pattern.jpg",
+  "image_full": true,
+  "image_alt": "Ivory linen square stitched with indigo sashiko in the fundo tsunagi pattern of linked curved weights, with one motif filled with a cross-hatched hitomezashi grid, next to navy fabric and a ball of indigo thread",
+  "summary": "Fundo tsunagi, the linked weights pattern, is one of the easiest moyozashi sashiko patterns to draw yourself. All you need is a grid and a circle template. Learn how to draw it, start and finish without knots, and stitch the curved lines on a double-layer cloth.",
+  "difficulty": "Beginner",
+  "time": "4 to 6 hours",
+  "drying": "",
+  "cost": "Under $15",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "4 to 6 hours"
+   ],
+   [
+    "Circle",
+    "8 cm or 3 in"
+   ],
+   [
+    "Cost",
+    "Under $15"
+   ]
+  ],
+  "intro": [
+   "Fundo tsunagi means something like linked weights, because each motif looks like an old-fashioned balance weight. It is also called itomaki tsunagi, the thread holder pattern. Unlike hitomezashi, which is stitched on a grid, this is a moyozashi pattern: you draw the lines on the fabric first and then stitch along them.",
+   "Many people think drawing sashiko patterns is hard, but this one only needs a square grid and a round template. The video tutorial by The Green Wrapper on YouTube shows how to draw it, how to start and finish without knots, and an idea for decorating one motif with hitomezashi. The photo here is an illustration of a finished piece."
+  ],
+  "materials": [
+   "Cotton fabric such as sarashi, about 35 x 70 cm, folded in half to make a 35 x 35 cm double-layer cloth (muslin or cheesecloth also work)",
+   "Sashiko thread in one color, plus a lighter color for the optional hitomezashi fill",
+   "A sashiko needle and a thimble",
+   "A circle template, 8 cm (or 3 in) across; a cardboard cutout is fine",
+   "A ruler and two erasable fabric markers in different colors (one for the grid, one for the stitching lines)",
+   "Sewing thread for basting, and scissors"
+  ],
+  "sizes": {
+   "title": "Drawing Guide",
+   "head": [
+    "Part",
+    "Metric",
+    "Imperial"
+   ],
+   "rows": [
+    [
+     "Circle template",
+     "8 cm",
+     "3 in"
+    ],
+    [
+     "Grid squares (half the circle)",
+     "4 cm",
+     "1.5 in"
+    ],
+    [
+     "Finished cloth",
+     "35 x 35 cm",
+     "about 14 x 14 in"
+    ],
+    [
+     "Curves A",
+     "Upper-left and lower-right quarters",
+     "Same"
+    ],
+    [
+     "Curves B",
+     "Upper-right and lower-left quarters",
+     "Same"
+    ]
+   ],
+   "note": "Any size works: the grid square is always half the circle's diameter, so the circle fits over four squares."
+  },
+  "details": [
+   "Practice drawing the pattern on paper first. Once you see how the quarter circles link, you can draw it at any size.",
+   "Draw the grid in one marker color and the stitching lines in another, so you don't stitch the grid by mistake.",
+   "Make sure each quarter circle meets the next one smoothly; that is what turns the curves into long waves.",
+   "Sew around the raw edges and add a few basting stitches so the two layers don't shift while you stitch.",
+   "Start without a knot: come up a few stitches ahead, stitch back over them on the back, and the thread is locked.",
+   "On curves, bring the needle out more often. Fewer stitches on the needle at a time give a smoother curve.",
+   "A large motif leaves blank space. Fill one or more motifs with a hitomezashi grid in a lighter thread, or draw the motifs smaller."
+  ],
+  "steps": [
+   {
+    "title": "Learn the pattern (1:14)",
+    "text": "Fundo tsunagi is drawn with quarter circles on a square grid. Each grid square equals the radius of your circle, so the circle sits over four squares."
+   },
+   {
+    "title": "Draw it on paper (1:53)",
+    "text": "Draw a grid, then trace the upper-left and lower-right quarters of the circle, then the upper-right and lower-left quarters. Repeat across the grid."
+   },
+   {
+    "title": "Mark the fabric (3:57)",
+    "text": "Fold the fabric to 35 x 35 cm. On one half, draw center lines and a 4 cm grid with an erasable marker, then the outer border and the curves in a second color."
+   },
+   {
+    "title": "Prepare the layers (8:19)",
+    "text": "Fold the fabric in half, sew along the raw edges and add a few basting stitches."
+   },
+   {
+    "title": "Start without a knot (9:31)",
+    "text": "Mark three stitches, come up from the back at the third, stitch to the end of the line, then on the back pass the needle under the first stitch and back over the existing stitches."
+   },
+   {
+    "title": "Finish without a knot (12:20)",
+    "text": "When the thread is short, stitch back over a few stitches on the back, pass the needle between the layers, cut and tuck the end inside."
+   },
+   {
+    "title": "Stitch the outer border",
+    "text": "Stitch the straight border lines first with even running stitches."
+   },
+   {
+    "title": "Stitch the waves (13:56)",
+    "text": "Follow one diagonal wave line around the cloth and back to the start, changing direction at the corners. Stitch the remaining rounds the same way."
+   },
+   {
+    "title": "Add a little extra (18:35)",
+    "text": "Draw a small grid inside one motif and fill it with a simple hitomezashi pattern in a lighter thread."
+   }
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=_9JpURGSc9c",
+  "tutorial_label": "Watch the Fundo Tsunagi tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "What does fundo tsunagi mean?",
+    "It means linked weights. The motifs look like traditional balance weights joined together. It is also called itomaki tsunagi, the thread holder pattern."
+   ],
+   [
+    "Do I need a special template?",
+    "No. Any circle works, even a cardboard cutout. Make the grid squares half its diameter."
+   ],
+   [
+    "Is this hitomezashi or moyozashi?",
+    "Moyozashi. You draw the pattern lines on the fabric and stitch along them. Hitomezashi is stitched in rows on a grid."
+   ],
+   [
+    "How do I stitch smooth curves?",
+    "Load fewer stitches on the needle and pull it out more often on curves."
+   ],
+   [
+    "Can I make the pattern smaller?",
+    "Yes. Use a smaller circle and a grid of half its diameter. Smaller motifs mean more lines but less blank space."
+   ]
+  ]
+ },
+ {
   "slug": "10-diy-clay-animal-ideas",
   "title": "10 DIY Clay Animal Ideas (Easy Bear, Bunny, Fox, Panda and More)",
   "category": "Figurines",
