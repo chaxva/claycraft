@@ -1,5 +1,130 @@
 [
  {
+  "slug": "sashiko-four-diamonds-pattern",
+  "maker": "m=hito&vc=110&hc=110&g=5",
+  "section": "sashiko",
+  "title": "Four Diamonds Sashiko Pattern for Beginners (Komezashi Rice Stitch Coaster)",
+  "category": "Sashiko Patterns",
+  "date": "2026-12-30",
+  "image": "sashiko-four-diamonds-pattern.jpg",
+  "image_full": true,
+  "image_alt": "Two sashiko coasters, one indigo with white thread and one ivory with blue thread, each stitched with four diamonds made of small crosses joined by a diagonal lattice, next to a ball of indigo thread",
+  "summary": "Four diamonds of little crosses linked by a diagonal lattice: a quick, beginner-friendly sashiko design based on komezashi, the rice stitch. Stitch it on a 20 x 20 grid and turn it into a coaster.",
+  "difficulty": "Beginner",
+  "time": "2 to 3 hours",
+  "drying": "",
+  "cost": "Under $10",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "2 to 3 hours"
+   ],
+   [
+    "Grid",
+    "20 x 20, 5 mm or 1/4 in"
+   ],
+   [
+    "Cost",
+    "Under $10"
+   ]
+  ],
+  "intro": [
+   "This simple design places four diamonds on a small square of fabric. Each diamond is made of tiny crosses, and diagonal stitches join the crosses into a lattice. The base is komezashi, often called the rice stitch, a classic hitomezashi pattern stitched in rows on a grid.",
+   "The stitches don't cover the whole cloth, so it is quick to finish and makes a lovely coaster. The video tutorial by The Green Wrapper on YouTube shows every row, and it is the same size as their juji hanazashi piece, so you can sew the two together. The photo here is an illustration of finished pieces."
+  ],
+  "materials": [
+   "A square of cotton fabric, pre-washed (the video uses IKEA DITTE cotton)",
+   "Sashiko thread (fine thread such as Daruma works well)",
+   "A sashiko needle and a thimble",
+   "A ruler and a water-erasable fabric marker",
+   "A cutting mat and tape to hold the fabric while you draw",
+   "Graph paper and a pencil to sketch the pattern first",
+   "Backing fabric if you want to make a coaster"
+  ],
+  "sizes": {
+   "title": "Pattern Guide",
+   "head": [
+    "Part",
+    "Metric",
+    "Imperial"
+   ],
+   "rows": [
+    [
+     "Outer square",
+     "10 x 10 cm",
+     "5 x 5 in"
+    ],
+    [
+     "Grid",
+     "20 x 20 squares of 5 mm",
+     "20 x 20 squares of 1/4 in"
+    ],
+    [
+     "Center line of each diamond",
+     "6th vertical line from the side",
+     "Same"
+    ],
+    [
+     "Rows per diamond",
+     "1, 2, 3, 4, 5, 4, 3, 2, 1 stitches",
+     "Same"
+    ],
+    [
+     "Gap between diamonds",
+     "Skip one row",
+     "Same"
+    ]
+   ],
+   "note": "Each stitch is about one grid square long. Stagger the stitches from row to row."
+  },
+  "details": [
+   "Draw the pattern on graph paper first. It is much easier to follow a sketch than to count on the fabric.",
+   "Tape the fabric to a cutting mat so the grid lines stay straight while you draw.",
+   "Mark the 6th vertical line from the right and from the left; every diamond is centered on one of these lines.",
+   "Stagger the stitches: each new row sits between the stitches of the row above.",
+   "The crosses come from stitching the same sequence again after turning the fabric 90 degrees.",
+   "For the diagonals, come up near the middle of a square, go in just before a cross's center and out just after it, so the lattice runs through the crosses.",
+   "There are several ways to stitch the diagonals, so it doesn't have to match the video exactly."
+  ],
+  "steps": [
+   "Prepare the fabric (1:32): pre-wash it, tape it to a mat, draw a 10 cm (5 in) square and a 20 x 20 grid of 5 mm (1/4 in) squares inside.",
+   "Sketch the pattern (3:15): on paper, mark the 6th line from the right, stitch 1 to 5 stitches row by row, then back down to 1. Skip a row and repeat. Do the same on the left.",
+   "Horizontal stitches (5:12): mark the 6th line from each side on the fabric and stitch the same sequence, about one square per stitch, staggering the rows.",
+   "Make crosses (9:55): turn the fabric 90 degrees and stitch the same order again across the first stitches.",
+   "Diagonal stitches (12:37): starting at the top-right cross, join the crosses diagonally, going in just before each intersection and out just after it.",
+   "Opposite diagonals (16:13): stitch back in the other direction to form the lattice, then repeat on the left half.",
+   "Finish (18:48): check the back, and sew the piece into a coaster if you like."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=QoatERLUkNg",
+  "tutorial_label": "Watch the rice stitch tutorial (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "What is komezashi?",
+    "Komezashi, the rice stitch, is a hitomezashi pattern of small crosses with diagonal stitches. This design uses it to fill four diamonds."
+   ],
+   [
+    "What grid size do I need?",
+    "A 20 x 20 grid with 5 mm squares (a 10 cm square), or 1/4 inch squares in a 5 inch square."
+   ],
+   [
+    "How long does it take?",
+    "About two to three hours, because the stitching doesn't cover the whole cloth."
+   ],
+   [
+    "Can I use a different color?",
+    "Yes. White thread on indigo and blue thread on ivory both look great."
+   ],
+   [
+    "What can I make with it?",
+    "A coaster, or sew several squares together into a mat or a small bag."
+   ]
+  ]
+ },
+ {
   "slug": "sashiko-fundo-tsunagi-pattern",
   "section": "sashiko",
   "title": "Fundo Tsunagi Sashiko Pattern for Beginners: How to Draw and Stitch It",
