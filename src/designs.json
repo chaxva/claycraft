@@ -1,5 +1,128 @@
 [
  {
+  "slug": "sashiko-stitch-sampler-39-designs",
+  "section": "sashiko",
+  "title": "39 Designs to Make a Sashiko Stitch Sampler (Slow Stitching Table Mat)",
+  "category": "Sashiko Projects",
+  "date": "2026-12-31",
+  "image": "sashiko-stitch-sampler-39-designs.jpg",
+  "image_full": true,
+  "image_alt": "Indigo table mat stitched in white sashiko thread with a checkerboard of small squares, each filled with a different design such as hitomezashi, zigzags, stripes, circles, stars and crosses, next to a spool of navy thread and a needle",
+  "summary": "Stitch a checkerboard of tiny 3 cm squares, fill every other square with a different design, and you get a one-of-a-kind sashiko sampler. A relaxing slow stitching project with no rules, finished as a table mat.",
+  "difficulty": "Beginner",
+  "time": "10 to 15 hours",
+  "drying": "",
+  "cost": "Under $15",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "10 to 15 hours"
+   ],
+   [
+    "Grid",
+    "11 x 7 squares of 3 cm"
+   ],
+   [
+    "Cost",
+    "Under $15"
+   ]
+  ],
+  "intro": [
+   "This sampler is all about play. Draw a grid of 3 cm squares, stitch the grid lines, then fill every other square like a checkerboard with a small design of your own. With 11 x 7 squares that makes 39 little designs.",
+   "There are no rules here: mix hitomezashi, rows of tiny stitches, zigzags, shapes, long and short stitches and yokozashi in one piece. The video tutorial by The Green Wrapper on YouTube shows how the sampler was made and walks through many of the squares. The photo here is an illustration of a finished sampler."
+  ],
+  "materials": [
+   "Dark cotton fabric, about 40 x 28 cm (indigo shows white thread best)",
+   "A backing fabric of the same size to finish it as a table mat",
+   "White sashiko thread (one color keeps the sampler calm)",
+   "A sashiko needle and a thimble",
+   "A ruler and an erasable fabric marker (white or yellow for dark fabric)",
+   "Scissors"
+  ],
+  "sizes": {
+   "title": "Sampler Layout",
+   "head": [
+    "Part",
+    "Metric",
+    "Imperial"
+   ],
+   "rows": [
+    [
+     "Square size",
+     "3 x 3 cm",
+     "about 1 1/4 x 1 1/4 in"
+    ],
+    [
+     "Grid",
+     "11 x 7 squares",
+     "11 x 7 squares"
+    ],
+    [
+     "Stitched area",
+     "33 x 21 cm",
+     "about 13 x 8 1/4 in"
+    ],
+    [
+     "Squares in total",
+     "77",
+     "77"
+    ],
+    [
+     "Squares with designs",
+     "39 (checkerboard)",
+     "39 (checkerboard)"
+    ]
+   ],
+   "note": "Start the checkerboard in a corner so the four corner squares all get a design."
+  },
+  "details": [
+   "Stitch along all the grid lines first, then fill every other square.",
+   "You don't need a plan. Start with something simple, like rows of horizontal stitches, and ideas will come as you go.",
+   "Stuck? Draw a few lines or shapes in a square with the marker and stitch along, inside or outside them.",
+   "Try the same idea at different angles, or fill three squares in three different ways.",
+   "Play with stitch length: two short stitches between long ones, or tiny hitomezashi with small running stitches added.",
+   "Very small squares make precise shapes hard, so save detailed designs (like nested squares) for a larger scale.",
+   "Sew a backing panel on when you finish and use it as a table mat."
+  ],
+  "steps": [
+   "Draw the grid: mark 11 x 7 squares of 3 cm on the fabric.",
+   "Stitch the grid lines (0:50): running stitch along every line of the grid.",
+   "Start simple (1:45): choose a corner square and fill it with rows of horizontal stitches. Work in a checkerboard, skipping every other square.",
+   "Use drawn guides (2:41): sketch lines and shapes into squares and stitch along them for inspiration.",
+   "Mix techniques: small hitomezashi patterns, stripes of tiny stitches, zigzags, nested squares, and lines with stitches on both sides.",
+   "Experiment (9:06): add small stitches to hitomezashi, try yokozashi, and draw a tiny grid for micro hitomezashi.",
+   "Finish (11:07): stitch the last square, sew on a backing panel and use it as a table mat."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=hElbQAuA8dA",
+  "tutorial_label": "Watch the stitch sampler video (by The Green Wrapper on YouTube)",
+  "faq": [
+   [
+    "Do I need to know sashiko patterns?",
+    "No. You can fill the squares with simple rows of running stitch, shapes and lines. It is meant to be free and creative."
+   ],
+   [
+    "Why every other square?",
+    "The checkerboard keeps the designs separate and lets each one stand out. With 77 squares you stitch 39."
+   ],
+   [
+    "What size should the squares be?",
+    "The video uses 3 cm squares. Go larger if you want more detailed designs."
+   ],
+   [
+    "How do I finish it?",
+    "Sew a backing fabric to the back and use it as a table mat, or frame it."
+   ],
+   [
+    "Can I use more than one thread color?",
+    "Yes, but one white thread on indigo gives the classic sashiko look."
+   ]
+  ]
+ },
+ {
   "slug": "sashiko-four-diamonds-pattern",
   "maker": "m=hito&vc=110&hc=110&g=5",
   "section": "sashiko",
