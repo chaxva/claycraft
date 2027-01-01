@@ -1,5 +1,92 @@
 [
  {
+  "slug": "sashiko-patchwork-coasters",
+  "section": "sashiko",
+  "title": "Sashiko Patchwork Coasters from Fabric Scraps (Tsugihagi for Beginners)",
+  "category": "Sashiko Projects",
+  "date": "2027-01-01",
+  "image": "sashiko-patchwork-coasters.jpg",
+  "image_full": true,
+  "image_alt": "Three patchwork coasters sewn from indigo, coral, pink, teal, yellow and tan fabric scraps, stitched with white and cream sashiko in kaki no hana and other hitomezashi patterns, next to a ball of indigo thread",
+  "summary": "Join leftover fabric strips into a small patchwork piece, back it, and add sashiko stitching for thickness: an easy scrap-busting coaster in the Japanese tsugihagi tradition of patching and piecing.",
+  "difficulty": "Beginner",
+  "time": "2 to 4 hours",
+  "drying": "",
+  "cost": "Under $5 (scraps)",
+  "facts": [
+   [
+    "Difficulty",
+    "Beginner"
+   ],
+   [
+    "Time",
+    "2 to 4 hours"
+   ],
+   [
+    "Fabric",
+    "Scraps and leftover strips"
+   ],
+   [
+    "Cost",
+    "Under $5"
+   ]
+  ],
+  "intro": [
+   "Tsugihagi is the Japanese word for patching and piecing. Tsugi means repairing holes and reinforcing worn areas, and hagi means joining pieces of fabric together to make a bigger cloth. Boro textiles are built from years of both.",
+   "This coaster is a small, modern way to try it: sew fabric scraps of the same width into strips, join them into a square, add a backing, and stitch a hitomezashi pattern over the top to give it body. The video by The Green Wrapper on YouTube shows the coaster from 10:30, after a patched cat mat. The photo here is an illustration of finished coasters."
+  ],
+  "materials": [
+   "Fabric scraps and leftover strips (old shirts, denim, linen, cotton)",
+   "A piece of fabric for the backing",
+   "Sashiko thread (leftover thread is perfect)",
+   "A strong sashiko needle (helps in thick seam areas) and a thimble",
+   "A ruler and erasable markers, a white one for dark fabric",
+   "Sewing thread or a sewing machine for joining the strips",
+   "Scissors or a rotary cutter"
+  ],
+  "details": [
+   "Cut scraps to the same width before joining them; same-width strips are much easier to piece into a square.",
+   "Keep the trimmed-off bits: they become the next patch or coaster.",
+   "No interfacing is needed if the fabric is already thick in places. The sashiko stitching adds the thickness.",
+   "Uneven thickness and mixed colors make drawing a grid tricky. Redraw the lines in white on dark fabric.",
+   "Hide the knot between the layers by sliding the needle through a seam.",
+   "In thick areas, pull the needle out one stitch at a time.",
+   "A simple hitomezashi pattern such as kaki no hana works well across the patches."
+  ],
+  "steps": [
+   "Collect scraps (10:30): cut small scraps into strips of the same width and join them into a longer piece.",
+   "Piece the top (10:51): cut the strip in half and sew the halves side by side until the piece is coaster size.",
+   "Add the backing (11:06): place a backing fabric, trim the odd shape to a neat square, and sew the edges. Save the trimmings.",
+   "Mark a grid (14:26): draw a small grid for hitomezashi, redrawing in white over dark patches.",
+   "Stitch (15:04): hide the knot in a seam and stitch a hitomezashi pattern such as kaki no hana over the whole coaster.",
+   "Finish (17:14): remove the markings and enjoy your scrap coaster."
+  ],
+  "tutorial_url": "https://www.youtube.com/watch?v=72dWRNfCUqY&t=630s",
+  "tutorial_label": "Watch the patchwork coaster part (by The Green Wrapper on YouTube, from 10:30)",
+  "faq": [
+   [
+    "What does tsugihagi mean?",
+    "Tsugi means patching and reinforcing worn areas; hagi means joining pieces of fabric together. Together they describe the patching and piecing behind boro."
+   ],
+   [
+    "Do I need interfacing?",
+    "Not if your scraps are thick. The sashiko stitching adds body on its own."
+   ],
+   [
+    "Which sashiko pattern should I use?",
+    "Any simple hitomezashi pattern works. The video uses kaki no hana."
+   ],
+   [
+    "How do I draw a grid on mixed fabrics?",
+    "Use a blue marker on light fabric and redraw the lines in white on dark fabric."
+   ],
+   [
+    "What else can I make with scrap strips?",
+    "Mug rugs, patches for worn clothes, or a larger mat."
+   ]
+  ]
+ },
+ {
   "slug": "sashiko-stitch-sampler-39-designs",
   "section": "sashiko",
   "title": "39 Designs to Make a Sashiko Stitch Sampler (Slow Stitching Table Mat)",
